@@ -11,18 +11,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    # what publishing to Pages needs – no passwords or keys are stored
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    # Records each deploy on GitHub (Deployments): the editing screen (/admin)
-    # reads it to show whether the latest save is live yet
-    environment:
-      name: github-pages
-      url: https://victoriaadler.co.uk
     steps:
       - uses: actions/checkout@v7
 
@@ -66,5 +58,20 @@ jobs:
         with:
           path: dist
 
+  # A job of its own: publishing straight after packing sometimes starts before
+  # GitHub lists the packed site, and fails with "No artifacts named github-pages"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # what publishing to Pages needs – no passwords or keys are stored
+    permissions:
+      pages: write
+      id-token: write
+    # Records each deploy on GitHub (Deployments): the editing screen (/admin)
+    # reads it to show whether the latest save is live yet
+    environment:
+      name: github-pages
+      url: https://victoriaadler.co.uk
+    steps:
       - name: Publish to GitHub Pages
         uses: actions/deploy-pages@v5
