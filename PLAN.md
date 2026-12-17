@@ -1,8 +1,8 @@
 # Website plan
 
 Deploys automatically: push to `main` → GitHub Actions → `astro build` →
-rsync `dist/` to Cloudways (`.github/workflows/deploy.yml`). Unused media listed in `.gitignore` isn't in
-git; the deploy never deletes files on the server.
+GitHub Pages (`.github/workflows/deploy.yml`; moved from Cloudways in December
+2026). Unused media listed in `.gitignore` isn't in git, so it isn't on the site.
 
 ## Done
 

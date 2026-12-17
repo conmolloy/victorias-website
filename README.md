@@ -515,26 +515,30 @@ Pushing to `main` deploys automatically. GitHub Actions
 ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) installs
 Node, runs `npm ci` and `npm run build`, re-checks the CSS/JS versions in
 the built HTML (`tools/cache_bust.py dist`), runs the unit and build-output
-tests, and copies `dist/` to Cloudways over SSH with `rsync` (a failing test
-stops the upload). Progress shows under the repo's **Actions** tab, and
+tests, and publishes `dist/` to GitHub Pages (a failing test stops the
+deploy). Progress shows under the repo's **Actions** tab, and
 there's a **Run workflow** button to redeploy manually. The full checks run on
 every pull request ([`ci.yml`](.github/workflows/ci.yml)) – nothing is
 uploaded from there.
 
-It uses four repository secrets (Settings → Secrets and variables → Actions):
-`CLOUDWAYS_HOST`, `CLOUDWAYS_USER`, `CLOUDWAYS_PATH` (`public_html`) and
-`CLOUDWAYS_SSH_KEY`. These are the Cloudways **application** credentials.
+The site is hosted on **GitHub Pages** (free). No passwords or keys are
+needed. Settings → Pages has the source (**GitHub Actions**), the custom domain
+(`victoriaadler.co.uk`) and **Enforce HTTPS**. The domain's DNS is at GoDaddy:
+
+| Type  | Name  | Value                 |
+| ----- | ----- | --------------------- |
+| A     | `@`   | `185.199.108.153`     |
+| A     | `@`   | `185.199.109.153`     |
+| A     | `@`   | `185.199.110.153`     |
+| A     | `@`   | `185.199.111.153`     |
+| CNAME | `www` | `conmolloy.github.io` |
 
 Notes:
 
-- The deploy **never deletes** files on the server. Removing a file from the
-  repo leaves the old copy on Cloudways. To remove such files, add their
-  paths to `tools/server-cleanup/old-files.txt` and run **Clean up old files
-  on the server** from the Actions tab
-  ([`cleanup-server.yml`](.github/workflows/cleanup-server.yml)): first as it
-  is (it only lists what it would delete), then with "Really delete" ticked.
-  It only ever touches the listed paths under `assets/`.
-- Only `dist/` is uploaded (`src/`, `tools/`, `*.md` etc. never reach the server).
+- Each deploy **replaces the whole site**: removing a file from the repo
+  removes it from the site too.
+- GitHub Pages allows 1 GB per site and about 100 GB of traffic a month.
+- Only `dist/` is uploaded (`src/`, `tools/`, `*.md` etc. are never published).
 - GitHub rejects files over 100 MB, so keep videos compressed (see below).
   Unused media listed in [`.gitignore`](.gitignore) isn't in the repo.
 

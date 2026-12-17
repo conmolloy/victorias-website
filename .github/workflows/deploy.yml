@@ -1,4 +1,4 @@
-name: Deploy to Cloudways
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -13,26 +13,18 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # what publishing to Pages needs – no passwords or keys are stored
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     # Records each deploy on GitHub (Deployments): the editing screen (/admin)
     # reads it to show whether the latest save is live yet
     environment:
-      name: production
+      name: github-pages
       url: https://victoriaadler.co.uk
-    env:
-      HOST: ${{ secrets.CLOUDWAYS_HOST }}
-      USER: ${{ secrets.CLOUDWAYS_USER }}
-      REMOTE_PATH: ${{ secrets.CLOUDWAYS_PATH }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: Set up SSH key
-        env:
-          SSH_KEY: ${{ secrets.CLOUDWAYS_SSH_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -67,16 +59,12 @@ jobs:
       - name: Test the built site
         run: npm test && npm run test:dist
 
-      # Uploads the built site (dist/) only. No --delete: some media lives only
-      # on the server, so files missing from the build must be left alone.
-      - name: Upload site
-        run: |
-          rsync -avz \
-            --exclude='.git*' \
-            --exclude='.github/' \
-            --exclude='.claude/' \
-            --exclude='.vscode/' \
-            --exclude='*.md' \
-            --exclude='tools/' \
-            --exclude='perf/' \
-            dist/ "$USER@$HOST:$REMOTE_PATH/"
+      # Publishes the built site (dist/) only. Each deploy replaces the whole
+      # site, so a file removed from the repo is gone from the site too.
+      - name: Pack the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Publish to GitHub Pages
+        uses: actions/deploy-pages@v5
