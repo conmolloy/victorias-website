@@ -185,6 +185,11 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       songs, voice reels and showreel have no captions: the eslint rule is
       off for those 7 elements, with a comment. The jsx-a11y lint rules
       are errors again (`eslint.config.js`).
+- [x] **Own 404 page** (2026-12-21): GitHub Pages showed its own "File not
+      found" page for mistyped addresses; `src/pages/404.astro` (site navbar,
+      "This page has left the stage", buttons to Home/Showreel/CV/Headshots).
+      `<base href="/">` so its relative links work at any depth, `noindex`,
+      no canonical/link-preview tags, not in the sitemap.
 - [ ] Captions/transcripts for the showreel and the two voice reels
       (a WebVTT file for the video, a text transcript next to the audio).
 - [ ] Python tools (`tools/*.py`) have no linter/tests yet – add Ruff if

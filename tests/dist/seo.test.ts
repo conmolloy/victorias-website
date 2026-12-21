@@ -10,9 +10,13 @@ import { PAGES, SHARE_IMAGE, SITE_URL } from "../../src/lib/site";
 const DIST = "dist";
 if (!existsSync(DIST)) throw new Error("No dist/ - run `npm run build` first.");
 
-const pages = readdirSync(DIST).filter((f) => f.endsWith(".html"));
+// 404.html (shown at mistyped addresses) has no canonical address: checked
+// on its own at the end
+const NOT_FOUND = "404.html";
+const files = readdirSync(DIST).filter((f) => f.endsWith(".html"));
+const pages = files.filter((f) => f !== NOT_FOUND);
 const html = Object.fromEntries(
-  pages.map((p) => [p, readFileSync(join(DIST, p), "utf8")]),
+  files.map((p) => [p, readFileSync(join(DIST, p), "utf8")]),
 );
 
 /** content of <meta property|name="key"> (attribute order as Astro writes it) */
@@ -142,6 +146,18 @@ describe("site", () => {
     expect(readFileSync(join(DIST, "robots.txt"), "utf8")).toContain(
       "Disallow: /admin/",
     );
+  });
+
+  it("has a 404 page that works at any address and stays out of search results", () => {
+    const page = html[NOT_FOUND];
+    expect(page).toBeDefined();
+    // before the first relative link, so /a/b still finds assets/ and the nav pages
+    const base = page.indexOf('<base href="/">');
+    expect(base).toBeGreaterThan(-1);
+    expect(base).toBeLessThan(page.search(/\b(?:href|src)="(?!\/|https?:)/));
+    expect(page).toContain('<meta name="robots" content="noindex">');
+    expect(page).not.toContain('rel="canonical"');
+    expect(meta(NOT_FOUND, "og:url")).toEqual([]);
   });
 
   it("lists every page in sitemap.xml, and robots.txt points to it", () => {

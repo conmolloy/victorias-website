@@ -5,7 +5,15 @@ import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { offline3rdParty, watch } from "./helpers";
 
-const PAGES = ["index", "gallery", "headshot", "resume", "reviews", "showreel"];
+const PAGES = [
+  "index",
+  "gallery",
+  "headshot",
+  "resume",
+  "reviews",
+  "showreel",
+  "404",
+];
 
 test.beforeEach(({ page }) => offline3rdParty(page));
 
@@ -32,6 +40,36 @@ for (const name of PAGES) {
     });
   });
 }
+
+test("a mistyped address shows the site's own 404 page, styled, with working links", async ({
+  page,
+}) => {
+  const problems = watch(page);
+  // two folders deep: relative links only work thanks to <base href="/">
+  const response = await page.goto("/no/such-page");
+  expect(response?.status()).toBe(404);
+  await page.waitForLoadState("load");
+  await expect(
+    page.getByRole("heading", { name: "This page has left the stage" }),
+  ).toBeVisible();
+  // the site's stylesheet loaded (it styles the page centred)
+  expect(
+    await page
+      .locator(".not-found")
+      .evaluate((el) => getComputedStyle(el).display),
+  ).toBe("flex");
+  await page
+    .getByRole("link", { name: "Showreel", exact: true })
+    .last()
+    .click();
+  await expect(page).toHaveURL(/\/showreel$/);
+  // the page's own 404 status is expected; nothing else may fail
+  expect(
+    problems.filter(
+      (p) => !p.endsWith("/no/such-page") && !p.includes("status of 404"),
+    ),
+  ).toEqual([]);
+});
 
 test("phone menu opens and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu button only shows on small screens");
