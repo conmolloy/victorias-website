@@ -15,11 +15,6 @@ const pdf = cvFile(cv.data.file);
   path="/resume"
   preloads={["roboto-400-latin.woff2", "source-sans-3-latin.woff2"]}
 >
-  <script
-    is:inline
-    slot="head-scripts"
-    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"
-  ></script>
   <style is:inline slot="head">
     #pdf-container {
       position: relative;
@@ -48,39 +43,29 @@ const pdf = cvFile(cv.data.file);
     </section>
   </div>
 
-  <script is:inline>
+  <script>
+    // PDF.js is bundled and served from this site, as a module script, so it
+    // never holds up the page: it used to come from cdnjs as a blocking
+    // <script> in <head>, and a slow CDN reply left the whole page blank
+    import { GlobalWorkerOptions, getDocument } from "pdfjs-dist";
+    import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+    GlobalWorkerOptions.workerSrc = workerSrc;
+
     // the same file as the download link
-    var url = document.getElementById("download-link").getAttribute("href");
+    const url = document.getElementById("download-link")!.getAttribute("href")!;
+    const canvas = document.getElementById("pdf-canvas") as HTMLCanvasElement;
 
-    var pdfjsLib = window["pdfjs-dist/build/pdf"];
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js";
-
-    var loadingTask = pdfjsLib.getDocument(url);
-    loadingTask.promise.then(
-      function (pdf) {
-        pdf.getPage(1).then(function (page) {
-          var scale = 1.5;
-          var viewport = page.getViewport({ scale: scale });
-
-          var canvas = document.getElementById("pdf-canvas");
-          var context = canvas.getContext("2d");
-          canvas.height = viewport.height;
-          canvas.width = viewport.width;
-
-          var renderContext = {
-            canvasContext: context,
-            viewport: viewport,
-          };
-          var renderTask = page.render(renderContext);
-          renderTask.promise.then(function () {
-            console.log("Page rendered");
-          });
-        });
-      },
-      function (reason) {
-        console.error(reason);
-      },
-    );
+    try {
+      const pdf = await getDocument(url).promise;
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1.5 });
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
+      await page.render({ canvasContext: canvas.getContext("2d")!, viewport })
+        .promise;
+    } catch (reason) {
+      console.error(reason);
+    }
   </script>
 </BaseLayout>
