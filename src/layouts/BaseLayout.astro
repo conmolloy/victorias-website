@@ -69,7 +69,11 @@ const {
         }
       }
     </style>
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico" />
+    <!-- the "VA" icon: favicon.svg is the original; the .ico (16, 32, 48px)
+         and the iPhone home screen icon (180px) are drawn from it -->
+    <link rel="icon" sizes="32x32" href={v("favicon.ico")} />
+    <link rel="icon" type="image/svg+xml" href={v("favicon.svg")} />
+    <link rel="apple-touch-icon" href={v("apple-touch-icon.png")} />
     <title>{title}</title>
     {path === null ? (
       <>

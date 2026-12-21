@@ -66,11 +66,13 @@ describe("BaseLayout", () => {
     ]);
   });
 
-  it("gives every page lang=en and the favicon", async () => {
+  it("gives every page lang=en and the icons", async () => {
     const html = await render({});
     expect(html).toContain('<html lang="en">');
-    expect(html).toContain(
-      '<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">',
+    expect(html).toMatch(/<link rel="icon" [^>]*href="favicon\.ico\?v=/);
+    expect(html).toMatch(/<link rel="icon" [^>]*href="favicon\.svg\?v=/);
+    expect(html).toMatch(
+      /<link rel="apple-touch-icon" href="apple-touch-icon\.png\?v=/,
     );
     expect(html).toMatch(/<body>/);
   });
