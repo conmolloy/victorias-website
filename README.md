@@ -125,8 +125,8 @@ heading, "make this photo bigger" – point at it on the site itself:
 4. **Exit** (on the bar) switches it off.
 
 It uses the editing screen's sign-in, so sign in at `/admin` in the same
-browser first. If it says the token can't create issues, the token needs
-one more permission – see step 3 of [Giving Victoria access](#giving-victoria-access).
+browser first. If it says the token can't create issues or has run out,
+sign in again with a classic token – see step 3 of [Giving Victoria access](#giving-victoria-access).
 Nothing is sent anywhere until **Send**, and visitors never download any of
 this (the code loads only in feedback mode).
 
@@ -160,15 +160,16 @@ this (the code loads only in feedback mode).
 2. Add her to the repository: **Settings → Collaborators → Add people**
    (role: Write). She accepts the email invitation.
 3. She signs in at `/admin`:
-   - **Sign In Using Access Token** (works now): the dialog's link opens
-     GitHub with the editing permissions ticked; choose _Only select
-     repositories → victorias-website_, an expiry (up to a year). For
-     [feedback mode](#leaving-feedback-asking-for-a-change-anywhere-on-the-site)
-     also set **Repository permissions → Issues: Read and write** (next to
-     Contents: Read and write). Generate, copy, paste. The browser remembers
-     it until it expires. An existing token can be given Issues later:
+   - **Sign In Using Access Token** (works now): it must be a **classic**
+     token. A fine-grained token (what the dialog's link opens) only
+     reaches repositories owned by her own account, and this one is owned
+     by `conmolloy`, so it gets "no access to any repositories". Instead:
      GitHub → Settings → Developer settings → Personal access tokens →
-     Fine-grained tokens → the token → Edit.
+     **Tokens (classic)** → Generate new token (classic); tick
+     **public_repo** (enough for editing and for
+     [feedback mode](#leaving-feedback-asking-for-a-change-anywhere-on-the-site)'s
+     issues, since the repo is public), choose an expiry, Generate, copy,
+     paste. The browser remembers it until it expires.
    - **Sign In with GitHub** (one click, nicer): needs a small free sign-in
      helper set up once – see below. Until then that button won't work.
 

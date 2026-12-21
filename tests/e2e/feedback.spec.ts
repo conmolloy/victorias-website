@@ -156,6 +156,17 @@ test("feedback mode explains what to do without a sign-in or permission", async 
   );
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.locator(".fb-panel")).toContainText(
-    "Issues: Read and write",
+    "Tokens (classic)",
   );
+});
+
+test("an expired sign-in says to sign in again", async ({ page, isMobile }) => {
+  test.skip(isMobile, "checked at desktop width");
+  await signIn(page);
+  await mockGitHub(page, 401);
+  await page.goto("/reviews.html?feedback");
+  await page.locator(".reviews-title").click();
+  await page.getByRole("textbox").fill("Bigger title please");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.locator(".fb-panel")).toContainText("sign-in has run out");
 });
