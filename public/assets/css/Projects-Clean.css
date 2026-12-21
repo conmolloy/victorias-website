@@ -613,6 +613,78 @@ img.headshot-photo {
   }
 }
 
+/* 404 page (src/pages/404.astro): centred on the first screen, dark buttons
+   like the hero's (which are white, over the video) */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* the body already leaves room for the navbar */
+  min-height: 60vh;
+  padding: 0 1.5rem 3rem;
+  text-align: center;
+}
+.not-found-code {
+  margin: 0;
+  color: var(--line);
+  font-family: Cabin, sans-serif;
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.not-found-title {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+.not-found-text {
+  max-width: 32rem;
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+.not-found-btn {
+  min-width: 9rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--btn-bg);
+  border-radius: 2px;
+  color: var(--heading);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease-out,
+    color 0.2s ease-out;
+}
+.not-found-btn:hover,
+.not-found-btn:focus-visible,
+.not-found-btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  text-decoration: none;
+}
+.not-found-btn-primary:hover,
+.not-found-btn-primary:focus-visible {
+  background: var(--text);
+}
+.not-found-btn:focus-visible {
+  outline: 3px solid var(--btn-bg);
+  outline-offset: 3px;
+}
+@media (max-width: 575.98px) {
+  .not-found-links {
+    flex-direction: column;
+    width: 100%;
+    max-width: 20rem;
+  }
+}
+
 /* Reviews page */
 .reviews-title {
   margin-bottom: 4%;

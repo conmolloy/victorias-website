@@ -1,0 +1,40 @@
+---
+/**
+ * The page GitHub Pages shows for an address that doesn't exist (dist/404.html),
+ * instead of its own "File not found" page. Shown at the mistyped address
+ * itself, so the layout gives it <base href="/"> (path={null}) and keeps it out
+ * of search results.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found – Victoria Adler"
+  description="This page isn't here. It may have moved, or the link may have a typo."
+  path={null}
+  preloads={["source-sans-3-latin.woff2", "cabin-700-latin.woff2"]}
+>
+  <main class="not-found">
+    <p class="not-found-code" aria-hidden="true">
+      404
+    </p>
+    <h1 class="not-found-title">This page has left the stage</h1>
+    <p class="not-found-text">
+      It may have moved, or the link may have a typo. Try one of these instead:
+    </p>
+    <nav class="not-found-links" aria-label="Main pages">
+      <a class="not-found-btn not-found-btn-primary" href="/">
+        Home
+      </a>
+      <a class="not-found-btn" href="showreel">
+        Showreel
+      </a>
+      <a class="not-found-btn" href="resume">
+        CV
+      </a>
+      <a class="not-found-btn" href="headshot">
+        Headshots
+      </a>
+    </nav>
+  </main>
+</BaseLayout>
