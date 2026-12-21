@@ -18,7 +18,8 @@
     "test:watch": "vitest tests/unit",
     "test:dist": "vitest run tests/dist",
     "test:e2e": "playwright test",
-    "verify": "npm run format:check && npm run lint && npm test && npm run build && npm run test:dist && npm run test:e2e"
+    "verify": "npm run format:check && npm run lint && npm test && npm run build && npm run test:dist && npm run test:e2e",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "astro": "7.4.2",

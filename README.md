@@ -477,6 +477,11 @@ To run the lot locally (as CI does):
 npm run verify
 ```
 
+Formatting is also checked on every commit: a Git pre-commit hook
+([`.githooks/pre-commit`](.githooks/pre-commit), switched on by
+`npm install`) runs Prettier on the files being committed and stops the
+commit if one isn't formatted – `npm run format`, `git add`, commit again.
+
 | Command                                   | What it does                                                                                                                                                                                                                                      |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run format` / `npm run format:check` | [Prettier](https://prettier.io) (with the Astro plugin) formats / checks every file, except vendor files in `public/` (`.prettierignore`)                                                                                                         |

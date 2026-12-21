@@ -1,0 +1,12 @@
+#!/bin/sh
+# Before each commit: Prettier on the files being committed – the same check
+# as CI's "Formatting (Prettier)" step, so a badly formatted file is caught
+# here instead of failing the PR. Turned on by `npm install` ("prepare" in
+# package.json sets core.hooksPath). Skip once with `git commit --no-verify`.
+git diff --cached --name-only --diff-filter=ACMR -z |
+  xargs -0 -r npx prettier --check --ignore-unknown --no-error-on-unmatched-pattern ||
+  {
+    echo ""
+    echo "Formatting: run 'npm run format', then 'git add' the files and commit again."
+    exit 1
+  }
