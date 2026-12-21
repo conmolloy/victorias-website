@@ -204,6 +204,10 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
         shows up on the dashboard
   - [ ] optional: remove the Tag Manager container / GA4 property in Google
         once nothing else uses them
+- [x] **Old CV links** (2026-12-21): Google still lists the 2023 CV, which
+      404'd after the move to GitHub Pages. The old addresses now give the
+      current CV (`src/pages/assets/cv/[old].pdf.ts`; add a file name there
+      when an old CV is deleted).
 - [ ] Captions/transcripts for the showreel and the two voice reels
       (a WebVTT file for the video, a text transcript next to the audio).
 - [ ] Python tools (`tools/*.py`) have no linter/tests yet – add Ruff if

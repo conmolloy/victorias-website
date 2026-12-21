@@ -121,6 +121,21 @@ describe("gallery and headshot photos (astro:assets)", () => {
 });
 
 describe("site", () => {
+  it("gives the current CV at the old CV addresses Google still links to", () => {
+    const href = readFileSync(join(DIST, "resume.html"), "utf8").match(
+      /id="download-link"[^>]*href="([^"?]+)/,
+    )![1];
+    const current = readFileSync(join(DIST, decode(href)));
+    for (const old of [
+      "VICTORIA ADLER CV 2023.pdf",
+      "Victoria Adler Resume 2023.pdf",
+    ])
+      expect(
+        readFileSync(join(DIST, "assets/cv", old)).equals(current),
+        old,
+      ).toBe(true);
+  });
+
   it("has a page for every nav link", () => {
     for (const p of [...NAV_PAGES, "index"])
       expect(pages).toContain(`${p}.html`);
