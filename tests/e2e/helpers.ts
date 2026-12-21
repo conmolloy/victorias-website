@@ -4,7 +4,7 @@ import type { Page } from "@playwright/test";
 // Never send analytics from tests, and don't depend on Vimeo/YouTube.
 export async function offline3rdParty(page: Page) {
   await page.route(
-    /googletagmanager\.com|google-analytics\.com|doubleclick\.net|googleadservices\.com|google\.com\/(?:pagead|ccm)/,
+    /gc\.zgo\.at|goatcounter\.com|googletagmanager\.com|google-analytics\.com|doubleclick\.net|googleadservices\.com|google\.com\/(?:pagead|ccm)/,
     (route) => route.abort(),
   );
   await page.route(/player\.vimeo\.com|youtube(?:-nocookie)?\.com/, (route) =>

@@ -90,11 +90,12 @@ describe.each(pages)("dist/%s", (page) => {
     for (const [, path] of scripts) expect(existsExactCase(path)).toBe(true);
   });
 
-  it("has lang=en, the favicon, a title and Google Tag Manager", () => {
+  it("has lang=en, the favicon, a title and GoatCounter (no Google tags)", () => {
     expect(html).toContain('<html lang="en">');
     expect(html).toContain('rel="shortcut icon"');
     expect(html).toMatch(/<title>[^<]+<\/title>/);
-    expect(html.match(/GTM-NXB648G/g)?.length).toBe(2); // script + noscript
+    expect(html.match(/data-goatcounter="[^"]+\/count"/g)?.length).toBe(1);
+    expect(html).not.toMatch(/googletagmanager|GTM-|google-analytics/);
   });
 });
 

@@ -26,6 +26,12 @@ export const SHARE_IMAGE = {
   alt: "Victoria Adler, headshot by Michael Shelford, 2024",
 };
 
+/**
+ * GoatCounter site for visitor statistics (src/components/Analytics.astro):
+ * the dashboard, and where count.js sends page views.
+ */
+export const GOATCOUNTER = "https://victoriaadler.goatcounter.com";
+
 /** Victoria's profiles elsewhere: navbar logos and structured data (sameAs). */
 export const PROFILES = [
   {
