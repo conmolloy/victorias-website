@@ -1,0 +1,46 @@
+---
+/**
+ * "At a glance": the facts a casting director looks for (playing age, height,
+ * accents...) and skills in groups, from src/content/casting.yaml (editable
+ * at /admin → Casting details). On the home page under the header video, and
+ * under the showreel. Its preview in the editing screen is in
+ * public/admin/preview.js (CastingPreview there): keep the two in step.
+ */
+import { getEntry } from "astro:content";
+
+const { details, skills, note } = (await getEntry("casting", "casting"))!.data;
+---
+
+<section class="casting" aria-labelledby="casting-title">
+  <h2 class="casting-title" id="casting-title">
+    At a glance
+  </h2>
+  <dl class="casting-details">
+    {details.map(({ label, value }) => (
+      <div class="casting-detail">
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+  {skills.length > 0 && (
+    <div class="casting-skills">
+      {skills.map(({ group, items }) => (
+        <div class="casting-group">
+          <h3>{group}</h3>
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+  <div class="casting-footer">
+    {note && <p class="casting-note">{note}</p>}
+    <a class="casting-cv" href="resume">
+      Full CV
+    </a>
+  </div>
+</section>

@@ -190,6 +190,12 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       "This page has left the stage", buttons to Home/Showreel/CV/Headshots).
       `<base href="/">` so its relative links work at any depth, `noindex`,
       no canonical/link-preview tags, not in the sitemap.
+- [x] **"At a glance" casting card** (2026-12-21): playing age, height,
+      eyes, hair, languages, accents, voice, and skills in groups (stage
+      combat, archery, dance & movement), taken from the 2025 CV, with a
+      "Full CV" button. On home (under the header video) and under the
+      showreel. `src/content/casting.yaml`, editable at /admin → Casting
+      details, with a live preview.
 - [ ] Captions/transcripts for the showreel and the two voice reels
       (a WebVTT file for the video, a text transcript next to the audio).
 - [ ] Python tools (`tools/*.py`) have no linter/tests yet – add Ruff if

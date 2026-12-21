@@ -12,6 +12,8 @@ const TARGETS = [
   // home and reviews: the about text, rows of reviews, contact details
   ".content-section > .row",
   ".contact-section",
+  // home and showreel: the "At a glance" card
+  ".casting",
   // gallery: each show's photos and caption, photo rows, section headings
   ".projects-clean .container .container > .row",
   // headshots: year headings, photo rows, credits

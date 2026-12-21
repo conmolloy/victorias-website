@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CastingCard from "../components/CastingCard.astro";
 import { chapterSeconds } from "../lib/media";
 
 // buttons under the video that jump to a scene: src/content/showreel.yaml
@@ -45,6 +46,7 @@ const { chapters } = (await getEntry("showreel", "showreel"))!.data;
         </nav>
       )}
     </section>
+    <CastingCard />
   </div>
 </BaseLayout>
 

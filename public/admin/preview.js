@@ -782,6 +782,60 @@ const ShowreelPreview = ({ entry }) => {
   `;
 };
 
+/* ---------- "At a glance" card (src/components/CastingCard.astro) ---------- */
+
+const CastingPreview = ({ entry }) => {
+  const { details = [], skills = [], note } = dataOf(entry);
+  return html`
+    <div className="container">
+      <p className="cms-note">
+        Shown on the home page (under the header video) and under the showreel.
+      </p>
+      <section className="casting">
+        <h2 className="casting-title">At a glance</h2>
+        <dl className="casting-details">
+          ${details.map(
+            (detail, i) =>
+              html`<div
+                className="casting-detail"
+                key=${i}
+                data-key-path=${`details.${i}`}
+              >
+                <dt>${detail.label}</dt>
+                <dd>${detail.value}</dd>
+              </div>`,
+          )}
+        </dl>
+        ${
+          skills.length
+            ? html`<div className="casting-skills">
+                ${skills.map(
+                  (group, i) =>
+                    html`<div
+                      className="casting-group"
+                      key=${i}
+                      data-key-path=${`skills.${i}`}
+                    >
+                      <h3>${group.group}</h3>
+                      <ul>
+                        ${(group.items || []).map(
+                          (item, j) => html`<li key=${j}>${item}</li>`,
+                        )}
+                      </ul>
+                    </div>`,
+                )}
+              </div>`
+            : ""
+        }
+        <div className="casting-footer">
+          ${note ? html`<p className="casting-note" data-key-path="note">${note}</p>` : ""}
+          <span className="casting-cv">Full CV</span>
+        </div>
+      </section>
+    </div>
+  `;
+};
+
 /* names are the files' `name` in config.yml */
 CMS.registerPreviewTemplate("home", HomePreview);
 CMS.registerPreviewTemplate("gallery", GalleryPreview);
@@ -789,3 +843,4 @@ CMS.registerPreviewTemplate("headshots", HeadshotsPreview);
 CMS.registerPreviewTemplate("reviews", ReviewsPreview);
 CMS.registerPreviewTemplate("cv", CvPreview);
 CMS.registerPreviewTemplate("showreel", ShowreelPreview);
+CMS.registerPreviewTemplate("casting", CastingPreview);
