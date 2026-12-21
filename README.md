@@ -248,6 +248,25 @@ contact:
   email: victoriaadlers@gmail.com
 ```
 
+### "At a glance" (casting details)
+
+In `src/content/casting.yaml` (editing screen: Casting details). It's shown on
+the home page under the header video and under the showreel. Short facts in
+order, skills in groups, and an optional line underneath:
+
+```yaml
+details:
+  - label: Playing age
+    value: 25–35
+skills:
+  - group: Stage combat
+    items:
+      - BADC Advanced – Axe & Knife
+note: EU passport · UK driving licence · Settled status
+```
+
+Keep it in step with the CV PDF when that changes.
+
 ### Showreel chapters
 
 In `src/content/showreel.yaml`, one entry per scene, in order (times as

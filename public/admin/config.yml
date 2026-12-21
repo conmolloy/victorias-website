@@ -188,6 +188,55 @@ collections:
                     "minutes:seconds, e.g. 0:12 or 1:05",
                   ]
 
+  - name: casting
+    label: Casting details
+    files:
+      - name: casting
+        label: At a glance
+        file: src/content/casting.yaml
+        preview_path: "/" # "View on Live Site"
+        fields:
+          - name: details
+            label: Details
+            label_singular: Detail
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            hint: Short facts for casting directors, shown in this order on the home and showreel pages.
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                hint: e.g. "Playing age", "Height", "Accents"
+              - name: value
+                label: Value
+                widget: string
+                hint: e.g. "25–35", "5′8″ (173 cm)", "Scandinavian, RP"
+          - name: skills
+            label: Skills
+            label_singular: Skill group
+            widget: list
+            required: false
+            summary: "{{fields.group}}"
+            hint: Skills in groups, e.g. Stage combat, Archery, Dance.
+            fields:
+              - name: group
+                label: Group
+                widget: string
+                hint: e.g. "Stage combat"
+              - name: items
+                label: Skills
+                label_singular: Skill
+                widget: list
+                field:
+                  name: item
+                  label: Skill
+                  widget: string
+          - name: note
+            label: Line underneath
+            widget: string
+            required: false
+            hint: e.g. "EU passport · UK driving licence · Settled status". Leave empty for none.
+
   - name: gallery
     label: Gallery
     files:

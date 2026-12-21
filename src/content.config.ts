@@ -7,6 +7,7 @@
  *   home.yaml       home page: tagline, photo, about text, contact details
  *   cv.yaml         the CV page's PDF
  *   showreel.yaml   the showreel's chapters (buttons that jump to a scene)
+ *   casting.yaml    the "At a glance" card (playing age, height, skills...)
  *
  * Each file is checked against the schema below when the site is built, so
  * a typo (a misspelt field name, a missing alt text or credit, a wrong
@@ -229,6 +230,24 @@ const showreel = defineCollection({
     .strict(),
 });
 
+/** the "At a glance" card for casting directors (home and showreel pages) */
+const casting = defineCollection({
+  loader: yamlFile("casting"),
+  schema: z
+    .object({
+      id: z.string(), // added by yamlFile()
+      /** short facts, shown as label/value pairs, e.g. Height: 5′8″ */
+      details: z.array(z.object({ label: text, value: text }).strict()).min(1),
+      /** skills in groups, e.g. Stage combat: BADC Advanced – Axe & Knife */
+      skills: z
+        .array(z.object({ group: text, items: z.array(text).min(1) }).strict())
+        .default([]),
+      /** one line under the skills, e.g. passport and driving licence */
+      note: text.optional(),
+    })
+    .strict(),
+});
+
 export const collections = {
   gallery,
   headshots,
@@ -236,4 +255,5 @@ export const collections = {
   home,
   cv,
   showreel,
+  casting,
 };

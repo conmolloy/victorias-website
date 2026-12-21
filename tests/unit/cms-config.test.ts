@@ -44,8 +44,9 @@ function uncovered(data: unknown, fields: Field[], path: string): string[] {
 }
 
 describe("editing screen config (public/admin/config.yml)", () => {
-  it("edits the six content files, committing to main of this repo", () => {
+  it("edits the seven content files, committing to main of this repo", () => {
     expect(files.map((f) => f.file).sort()).toEqual([
+      "src/content/casting.yaml",
       "src/content/cv.yaml",
       "src/content/gallery.yaml",
       "src/content/headshots.yaml",

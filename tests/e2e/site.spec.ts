@@ -71,6 +71,30 @@ test("a mistyped address shows the site's own 404 page, styled, with working lin
   ).toEqual([]);
 });
 
+for (const path of ["/", "/showreel"])
+  test(`${path}: the "At a glance" card shows the casting details and links to the CV`, async ({
+    page,
+  }) => {
+    const casting = parse(readFileSync("src/content/casting.yaml", "utf8")) as {
+      details: { label: string; value: string }[];
+      skills: { group: string; items: string[] }[];
+    };
+    await page.goto(path);
+    const card = page.getByRole("region", { name: "At a glance" });
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
+    for (const { label, value } of casting.details) {
+      await expect(card.locator("dt", { hasText: label })).toBeVisible();
+      await expect(card.locator("dd", { hasText: value })).toBeVisible();
+    }
+    for (const { group } of casting.skills)
+      await expect(card.getByRole("heading", { name: group })).toBeVisible();
+    await expect(card.getByRole("link", { name: "Full CV" })).toHaveAttribute(
+      "href",
+      "resume",
+    );
+  });
+
 test("phone menu opens and closes", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu button only shows on small screens");
   await page.goto("/headshot.html");

@@ -1,0 +1,48 @@
+# "At a glance" card for casting directors, on the home and showreel pages
+# (src/components/CastingCard.astro). From the 2025 CV. Editable at
+# /admin → Casting details.
+details:
+  - label: Based in
+    value: London, UK
+  - label: Playing age
+    value: 25–35
+  - label: Height
+    value: 5′8″ (173 cm)
+  - label: Eyes
+    value: Blue
+  - label: Hair
+    value: Brown
+  - label: Languages
+    value: English, Swedish
+  - label: Accents
+    value: Scandinavian, RP, Standard American
+  - label: Voice
+    value: Soprano
+skills:
+  - group: Stage combat
+    items:
+      - BADC Advanced – Axe & Knife
+      - BADC Standard – Unarmed, Rapier & Dagger
+      - BASSC – Quarterstaff, Swashbuckling & Broadsword
+      - Firearms (ID Fight)
+      - Taekwondo
+  - group: Archery
+    items:
+      - Coach at Archery Fit
+      - Horseback archery
+      - Korean & Hungarian bow
+      - Longbow
+      - Olympic recurve
+      - Compound
+  - group: Dance & movement
+    items:
+      - Jazz
+      - Modern
+      - Reggaeton
+      - K-pop
+      - Zumba
+      - Ice skating
+      - Yoga
+      - Circus skills
+      - Puppetry
+note: EU passport · UK driving licence · Settled status

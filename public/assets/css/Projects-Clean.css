@@ -613,6 +613,132 @@ img.headshot-photo {
   }
 }
 
+/* "At a glance" card (src/components/CastingCard.astro): home and showreel.
+   Sizes in px, not rem: home's smaller root size (body.compact) would
+   otherwise make it smaller there than under the showreel. */
+.casting {
+  max-width: 960px;
+  margin: 48px auto;
+  padding: 32px 36px;
+  border-left: 6px solid var(--rule);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 17px;
+  text-align: left;
+}
+.casting-title {
+  margin: 0 0 20px;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.casting-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 24px;
+  margin: 0;
+}
+.casting-detail dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.casting-detail dd {
+  margin: 2px 0 0;
+  color: var(--heading);
+  font-weight: 600;
+}
+/* one row per group: its name on the left, the skills beside it */
+.casting-skills {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 2px solid var(--line);
+}
+.casting-group {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: baseline;
+}
+.casting-group h3 {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.casting-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.casting-group li {
+  padding: 3px 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 15px;
+}
+.casting-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.casting-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.casting-cv {
+  margin-left: auto;
+  padding: 8px 18px;
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.casting-cv:hover,
+.casting-cv:focus-visible {
+  background: var(--text);
+  color: var(--btn-text);
+  text-decoration: none;
+}
+.casting-cv:focus-visible {
+  outline: 3px solid var(--btn-bg);
+  outline-offset: 3px;
+}
+@media (max-width: 991.98px) {
+  .casting-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767.98px) {
+  .casting-group {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 575.98px) {
+  .casting {
+    margin: 32px 0;
+    padding: 24px 20px;
+  }
+}
+
 /* 404 page (src/pages/404.astro): centred on the first screen, dark buttons
    like the hero's (which are white, over the video) */
 .not-found {
