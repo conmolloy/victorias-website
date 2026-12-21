@@ -155,9 +155,7 @@ test("feedback mode explains what to do without a sign-in or permission", async 
     ),
   );
   await page.getByRole("button", { name: "Send" }).click();
-  await expect(page.locator(".fb-panel")).toContainText(
-    "Tokens (classic)",
-  );
+  await expect(page.locator(".fb-panel")).toContainText("Tokens (classic)");
 });
 
 test("an expired sign-in says to sign in again", async ({ page, isMobile }) => {
