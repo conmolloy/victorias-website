@@ -13,6 +13,15 @@ const signIn = (page: Page) =>
     ),
   );
 
+/** opens a page in feedback mode and waits for its code, which loads on
+ * demand: a click before then is an ordinary click */
+async function openInFeedbackMode(page: Page, path: string) {
+  await page.goto(`${path}?feedback`);
+  await expect(
+    page.getByRole("region", { name: "Feedback mode" }),
+  ).toBeVisible();
+}
+
 /** answers the GitHub API like it would; returns the requests it got */
 async function mockGitHub(page: Page, issueStatus = 201) {
   const requests: Request[] = [];
@@ -124,7 +133,7 @@ test("feedback mode on a phone: first tap outlines, second tap picks", async ({
 }) => {
   test.skip(!isMobile, "touch screen");
   await signIn(page);
-  await page.goto("/index.html?feedback");
+  await openInFeedbackMode(page, "/index.html");
   const name = page.locator(".hero-name");
   await name.tap();
   await expect(page.locator(".fb-outline")).toBeVisible();
@@ -139,7 +148,7 @@ test("feedback mode explains what to do without a sign-in or permission", async 
 }) => {
   test.skip(isMobile, "checked at desktop width");
   const requests = await mockGitHub(page, 403);
-  await page.goto("/reviews.html?feedback");
+  await openInFeedbackMode(page, "/reviews.html");
   await page.locator(".reviews-title").click();
   await page.getByRole("textbox").fill("Bigger title please");
   await page.getByRole("button", { name: "Send" }).click();
@@ -162,7 +171,7 @@ test("an expired sign-in says to sign in again", async ({ page, isMobile }) => {
   test.skip(isMobile, "checked at desktop width");
   await signIn(page);
   await mockGitHub(page, 401);
-  await page.goto("/reviews.html?feedback");
+  await openInFeedbackMode(page, "/reviews.html");
   await page.locator(".reviews-title").click();
   await page.getByRole("textbox").fill("Bigger title please");
   await page.getByRole("button", { name: "Send" }).click();

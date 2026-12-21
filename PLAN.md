@@ -311,3 +311,11 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       CVs stay in `public/assets/cv/` – delete them there when no longer needed
 - [x] Use `/` instead of `\` in remaining asset paths
 - [ ] Nav links use `href="resume"` etc. (no `.html`) – relies on server config
+- [x] CV page: PDF.js is an npm dependency (`pdfjs-dist`), bundled and served
+      from the site as a module script, instead of a blocking `<script>` from
+      cdnjs in `<head>` – a slow CDN reply (20–30 s when the tests ran in
+      parallel) left the whole page blank and timed out the CV page's tests.
+      The editing screen's preview (`public/admin/preview.js`) still uses cdnjs
+- [x] Feedback-mode tests wait for the feedback bar before clicking: its code
+      loads on demand, and under a full parallel run a click could land
+      before it had, so the comment box never opened
