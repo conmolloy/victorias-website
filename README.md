@@ -409,23 +409,23 @@ songs:
 
 ## Where things live
 
-| Path                                                | What                                                                                                                                |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `src/pages/*.astro`                                 | one file per page → `dist/<name>.html`                                                                                              |
-| `src/content/*.yaml`                                | the gallery, headshots and reviews content – see [How to update the site](#how-to-update-the-site)                                  |
-| `src/content.config.ts`                             | what those files may contain (checked when building)                                                                                |
-| `src/assets/img/`                                   | gallery and headshot photos (the build makes their smaller versions)                                                                |
-| `src/components/gallery/`, `headshots/`, `reviews/` | how a show, photo, recording, video, shoot or review card is laid out                                                               |
-| `src/layouts/BaseLayout.astro`                      | shared `<head>` (meta, font preloads, stylesheets, GoatCounter, page-transition opt-in), navbar, scripts                            |
-| `src/components/Lightbox.astro`, `src/scripts/`     | the photo viewer on gallery/headshots (`lightbox.ts`), sections fading in on scroll (`reveal.ts`) – see [Motion](#motion)           |
-| `src/components/Navbar.astro`                       | the navbar (page links and Spotlight/IMDb/Instagram logos are lists at the top)                                                     |
-| `src/components/Contact.astro`                      | "Contact Me" section on the home page                                                                                               |
-| `src/components/Analytics.astro`                    | GoatCounter visitor statistics (no cookies)                                                                                         |
-| `src/lib/asset.ts`                                  | `v()` – adds the `?v=<hash>` to local CSS/JS links                                                                                  |
-| `src/lib/photos.ts`, `media.ts`                     | photo sizes and `srcset` (`astro:assets`), video players and preview images, with clear errors for missing files                    |
-| `public/`                                           | copied to the site as-is: `favicon.ico`, `assets/` (`css/`, `fonts/`, `bootstrap/`, `img/`, `audio/`, `video/`, `showreel/`, `cv/`) |
-| `tests/`                                            | `unit/` (Vitest), `dist/` (checks on the build), `e2e/` (Playwright) – see [Checks and tests](#checks-and-tests)                    |
-| `tools/`                                            | maintenance scripts (not deployed)                                                                                                  |
+| Path                                                | What                                                                                                                                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/pages/*.astro`                                 | one file per page → `dist/<name>.html`                                                                                                                                                |
+| `src/content/*.yaml`                                | the gallery, headshots and reviews content – see [How to update the site](#how-to-update-the-site)                                                                                    |
+| `src/content.config.ts`                             | what those files may contain (checked when building)                                                                                                                                  |
+| `src/assets/img/`                                   | gallery and headshot photos (the build makes their smaller versions)                                                                                                                  |
+| `src/components/gallery/`, `headshots/`, `reviews/` | how a show, photo, recording, video, shoot or review card is laid out                                                                                                                 |
+| `src/layouts/BaseLayout.astro`                      | shared `<head>` (meta, font preloads, stylesheets, GoatCounter, page-transition opt-in), navbar, scripts                                                                              |
+| `src/components/Lightbox.astro`, `src/scripts/`     | the photo viewer on gallery/headshots (`lightbox.ts`), sections fading in on scroll (`reveal.ts`) – see [Motion](#motion)                                                             |
+| `src/components/Navbar.astro`                       | the navbar (page links and Spotlight/IMDb/Instagram logos are lists at the top)                                                                                                       |
+| `src/components/Contact.astro`                      | "Contact Me" section on the home page                                                                                                                                                 |
+| `src/components/Analytics.astro`                    | GoatCounter visitor statistics (no cookies)                                                                                                                                           |
+| `src/lib/asset.ts`                                  | `v()` – adds the `?v=<hash>` to local CSS/JS links                                                                                                                                    |
+| `src/lib/photos.ts`, `media.ts`                     | photo sizes and `srcset` (`astro:assets`), video players and preview images, with clear errors for missing files                                                                      |
+| `public/`                                           | copied to the site as-is: the icon (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`), `assets/` (`css/`, `fonts/`, `bootstrap/`, `img/`, `audio/`, `video/`, `showreel/`, `cv/`) |
+| `tests/`                                            | `unit/` (Vitest), `dist/` (checks on the build), `e2e/` (Playwright) – see [Checks and tests](#checks-and-tests)                                                                      |
+| `tools/`                                            | maintenance scripts (not deployed)                                                                                                                                                    |
 
 | Page               | File                       | Shows                                         |
 | ------------------ | -------------------------- | --------------------------------------------- |
