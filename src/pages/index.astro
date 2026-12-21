@@ -7,6 +7,7 @@ import ReviewCard from "../components/reviews/ReviewCard.astro";
 import { getEntry } from "astro:content";
 import { cvFile, paragraphs, publicAsset } from "../lib/media";
 import { caption, reviewRows } from "../lib/reviews";
+import { GOOGLE_SITE_VERIFICATION } from "../lib/site";
 
 // tagline, photo, about text and contact details: src/content/home.yaml
 const home = (await getEntry("home", "home"))!.data;
@@ -33,6 +34,11 @@ const cvHref = cvFile(cv.file);
   brandHref="#"
   bodyId="page-top"
 >
+  <meta
+    slot="head"
+    name="google-site-verification"
+    content={GOOGLE_SITE_VERIFICATION}
+  />
   <PersonSchema slot="head" />
   <div class="header-container">
     <div class="video-container">

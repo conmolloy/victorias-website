@@ -118,6 +118,13 @@ describe("site", () => {
     expect(readFileSync(file).length).toBeLessThan(300 * 1024);
   });
 
+  it("keeps the Google Search Console tag in the home page's <head>", () => {
+    const [head] = html["index.html"].split("</head>");
+    expect(head).toMatch(
+      /<meta name="google-site-verification" content="[\w-]{43}"/,
+    );
+  });
+
   it("describes Victoria as a Person on the home page (JSON-LD)", () => {
     const json = html["index.html"].match(
       /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,

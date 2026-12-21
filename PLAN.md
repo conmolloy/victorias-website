@@ -208,6 +208,9 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       404'd after the move to GitHub Pages. The old addresses now give the
       current CV (`src/pages/assets/cv/[old].pdf.ts`; add a file name there
       when an old CV is deleted).
+- [x] **Google Search Console** (2026-12-21): the home page has Google's
+      verification tag (`GOOGLE_SITE_VERIFICATION` in `src/lib/site.ts`); keep
+      it, or access to Search Console is lost.
 - [ ] Captions/transcripts for the showreel and the two voice reels
       (a WebVTT file for the video, a text transcript next to the audio).
 - [ ] Python tools (`tools/*.py`) have no linter/tests yet – add Ruff if
