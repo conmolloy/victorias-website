@@ -1,10 +1,7 @@
 // Renders the shared components with Astro's Container API and checks the
 // per-page options do what the pages rely on.
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import GoogleTagManager from "../../src/components/GoogleTagManager.astro";
 import Navbar from "../../src/components/Navbar.astro";
 import BaseLayout from "../../src/layouts/BaseLayout.astro";
 
@@ -109,32 +106,12 @@ describe("BaseLayout", () => {
     );
   });
 
-  it("includes Google Tag Manager and its noscript fallback", async () => {
+  it("counts visits with GoatCounter, and has no Google Tag Manager", async () => {
     const html = await render({});
-    expect(html).toContain("GTM-NXB648G");
     expect(html).toContain(
-      '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXB648G"',
+      '<script async data-goatcounter="https://victoriaadler.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>',
     );
-  });
-});
-
-describe("GoogleTagManager", () => {
-  it("only changes on purpose (deferred loading, verified against GA4/Ads on 2026-10-22)", async () => {
-    // Deliberately changing the snippet? Re-verify on the live site that
-    // GA4 page_view and the Ads tags still fire, then update this hash.
-    const source = readFileSync(
-      "src/components/GoogleTagManager.astro",
-      "utf8",
-    );
-    const script = source.match(/<script is:inline>([\s\S]*?)<\/script>/)?.[1];
-    expect(
-      createHash("sha256")
-        .update(script ?? "")
-        .digest("hex"),
-    ).toBe("877fee689dd544a2a1e196329865530067c39b3d2d9fa4191cc7441f6c057441");
-
-    const html = await container.renderToString(GoogleTagManager);
-    expect(html).toContain(`<script>${script}</script>`);
+    expect(html).not.toMatch(/googletagmanager|GTM-|gtag\(/);
   });
 });
 

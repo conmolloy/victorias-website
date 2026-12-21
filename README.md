@@ -35,14 +35,17 @@ Each page loads the same small stack:
     the fonts its first screen uses (the `preloads` prop, see below). To add a
     font, download it from Google Fonts (or google-webfonts-helper) as woff2
     rather than linking `fonts.googleapis.com`.
-- **Google Tag Manager** (`GTM-NXB648G` – Google Analytics `G-WXKX3EMGL2` +
-  Google Ads tags) is loaded _after_ the page: on the first
-  scroll/tap/click/key, 3 s after load, or when the tab is switched away.
-  It used to block the page for ~350 ms on every visit. Trade-off: a visitor
-  who leaves within ~3 s without touching the page isn't counted. The
-  snippet is `src/components/GoogleTagManager.astro`; change `3000` to adjust
-  (then update the hash in `tests/unit/layout.test.ts`, which guards against
-  accidental edits).
+- **Visitor statistics: GoatCounter** (`src/components/Analytics.astro`,
+  dashboard at https://victoriaadler.goatcounter.com). Counts page views,
+  referrers, browsers, screen sizes and countries without cookies or personal
+  data, so the site needs no cookie banner. The script is ~3.5 KB and loads
+  `async`, so it doesn't hold up the page. Visits from localhost (dev, preview,
+  tests) aren't counted. It replaced Google Tag Manager (`GTM-NXB648G`: Google
+  Analytics `G-WXKX3EMGL2` + Google Ads tags) in December 2026, which set
+  cookies without asking. The old Google Analytics history stays in Google
+  Analytics. Setup (once): sign up at https://www.goatcounter.com/signup
+  with the code `victoriaadler`; to use another code, change `GOATCOUNTER`
+  in `src/lib/site.ts`.
 - `assets/css/Projects-Clean.css` – the site's own styles
 
 ## How to update the site
@@ -413,11 +416,11 @@ songs:
 | `src/content.config.ts`                             | what those files may contain (checked when building)                                                                                |
 | `src/assets/img/`                                   | gallery and headshot photos (the build makes their smaller versions)                                                                |
 | `src/components/gallery/`, `headshots/`, `reviews/` | how a show, photo, recording, video, shoot or review card is laid out                                                               |
-| `src/layouts/BaseLayout.astro`                      | shared `<head>` (meta, font preloads, stylesheets, Google Tag Manager, page-transition opt-in), GTM noscript, navbar, scripts       |
+| `src/layouts/BaseLayout.astro`                      | shared `<head>` (meta, font preloads, stylesheets, GoatCounter, page-transition opt-in), navbar, scripts                            |
 | `src/components/Lightbox.astro`, `src/scripts/`     | the photo viewer on gallery/headshots (`lightbox.ts`), sections fading in on scroll (`reveal.ts`) – see [Motion](#motion)           |
 | `src/components/Navbar.astro`                       | the navbar (page links and Spotlight/IMDb/Instagram logos are lists at the top)                                                     |
 | `src/components/Contact.astro`                      | "Contact Me" section on the home page                                                                                               |
-| `src/components/GoogleTagManager.astro`             | the deferred Google Tag Manager snippet                                                                                             |
+| `src/components/Analytics.astro`                    | GoatCounter visitor statistics (no cookies)                                                                                         |
 | `src/lib/asset.ts`                                  | `v()` – adds the `?v=<hash>` to local CSS/JS links                                                                                  |
 | `src/lib/photos.ts`, `media.ts`                     | photo sizes and `srcset` (`astro:assets`), video players and preview images, with clear errors for missing files                    |
 | `public/`                                           | copied to the site as-is: `favicon.ico`, `assets/` (`css/`, `fonts/`, `bootstrap/`, `img/`, `audio/`, `video/`, `showreel/`, `cv/`) |
@@ -450,7 +453,7 @@ Pages are mostly plain HTML, but:
 - A plain `<script>` is TypeScript that Astro bundles (and includes once
   per page, however often the component is used) – that's how the site's
   scripts are written. `<style>` and scripts that must stay exactly as
-  written (Google Tag Manager, the CV's PDF.js) need `is:inline`.
+  written (GoatCounter, the CV's PDF.js) need `is:inline`.
 - Link local CSS files with `v()` – `<link rel="stylesheet" href={v("assets/css/x.css")}>`
   (also `<script is:inline src={v("assets/js/x.js")}>` for a script file in
   `public/`) – so the address changes when the file does (browsers keep
@@ -501,14 +504,14 @@ Formatting is also checked on every commit: a Git pre-commit hook
 `npm install`) runs Prettier on the files being committed and stops the
 commit if one isn't formatted – `npm run format`, `git add`, commit again.
 
-| Command                                   | What it does                                                                                                                                                                                                                                      |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run format` / `npm run format:check` | [Prettier](https://prettier.io) (with the Astro plugin) formats / checks every file, except vendor files in `public/` (`.prettierignore`)                                                                                                         |
-| `npm run lint` / `npm run lint:fix`       | [ESLint](https://eslint.org) (JS/TS, Astro components, accessibility) and [Stylelint](https://stylelint.io) (CSS)                                                                                                                                 |
-| `npm run check`                           | `astro check`: TypeScript and Astro type errors (also part of `npm run build`)                                                                                                                                                                    |
-| `npm test` (`npm run test:watch`)         | unit tests ([Vitest](https://vitest.dev)): `v()`, and the layout/navbar rendered with Astro's Container API                                                                                                                                       |
-| `npm run test:dist`                       | after a build: every file a page uses exists in `dist/` with the exact upper/lower case, every CSS/JS link has the right `?v=`, every nav link has a page                                                                                         |
-| `npm run test:e2e`                        | after a build: [Playwright](https://playwright.dev) opens the built site in Chrome at desktop and phone width – no errors, menu, navbar shrink, nav links, gallery scrolling and video previews, CV PDF, Google Tag Manager waits for the visitor |
+| Command                                   | What it does                                                                                                                                                                                                                                                      |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run format` / `npm run format:check` | [Prettier](https://prettier.io) (with the Astro plugin) formats / checks every file, except vendor files in `public/` (`.prettierignore`)                                                                                                                         |
+| `npm run lint` / `npm run lint:fix`       | [ESLint](https://eslint.org) (JS/TS, Astro components, accessibility) and [Stylelint](https://stylelint.io) (CSS)                                                                                                                                                 |
+| `npm run check`                           | `astro check`: TypeScript and Astro type errors (also part of `npm run build`)                                                                                                                                                                                    |
+| `npm test` (`npm run test:watch`)         | unit tests ([Vitest](https://vitest.dev)): `v()`, and the layout/navbar rendered with Astro's Container API                                                                                                                                                       |
+| `npm run test:dist`                       | after a build: every file a page uses exists in `dist/` with the exact upper/lower case, every CSS/JS link has the right `?v=`, every nav link has a page                                                                                                         |
+| `npm run test:e2e`                        | after a build: [Playwright](https://playwright.dev) opens the built site in Chrome at desktop and phone width – no errors, menu, navbar shrink, nav links, gallery scrolling and video previews, CV PDF, GoatCounter counts visits with no cookies or Google tags |
 
 Notes:
 

@@ -1,15 +1,14 @@
 ---
 /**
  * Page shell shared by every page: <head> (meta, search/link-preview tags,
- * font preloads, stylesheets, deferred Google Tag Manager), the GTM noscript
- * iframe, the navbar, and the scripts at the end of <body> (smooth scrolling
+ * font preloads, stylesheets, GoatCounter visitor statistics), the navbar, and the scripts at the end of <body> (smooth scrolling
  * for in-page links, sections fading in as they're scrolled to; the navbar
  * has its own script). Page-to-page cross-fade: CSS only (Projects-Clean.css).
  *
  * Local CSS/JS links go through v() so they carry a content-hash ?v=
  * (browsers cache CSS/JS for 30 days).
  */
-import GoogleTagManager from "../components/GoogleTagManager.astro";
+import Analytics from "../components/Analytics.astro";
 import Navbar from "../components/Navbar.astro";
 import SeoTags from "../components/SeoTags.astro";
 import { v } from "../lib/asset";
@@ -54,7 +53,6 @@ const {
 
 <html lang="en">
   <head>
-    <GoogleTagManager />
     <meta charset="utf-8" />
     {path === null && <base href="/" />}
     <meta
@@ -103,20 +101,10 @@ const {
     <link rel="stylesheet" href={v("assets/fonts/font-awesome.min.css")} />
     <link rel="stylesheet" href={v("assets/css/Projects-Clean.css")} />
     <slot name="head" />
+    <Analytics />
   </head>
 
   <body id={bodyId} class={bodyClass}>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NXB648G"
-        title="Google Tag Manager"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-      ></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <Navbar brandHref={brandHref} />
     <slot />
     <slot name="scripts" />

@@ -196,6 +196,14 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       "Full CV" button. On home (under the header video) and under the
       showreel. `src/content/casting.yaml`, editable at /admin → Casting
       details, with a live preview.
+- [x] **Cookie-free visitor statistics** (2026-12-21): Google Tag Manager
+      (GA4 + Google Ads tags, cookies with no consent banner) replaced by
+      GoatCounter (no cookies, no banner needed), `src/components/Analytics.astro`.
+  - [ ] Conor: create the free GoatCounter account with the code
+        `victoriaadler` (README "Visitor statistics"), then check a visit
+        shows up on the dashboard
+  - [ ] optional: remove the Tag Manager container / GA4 property in Google
+        once nothing else uses them
 - [ ] Captions/transcripts for the showreel and the two voice reels
       (a WebVTT file for the video, a text transcript next to the audio).
 - [ ] Python tools (`tools/*.py`) have no linter/tests yet – add Ruff if

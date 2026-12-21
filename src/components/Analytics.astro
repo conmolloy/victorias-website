@@ -1,0 +1,19 @@
+---
+/**
+ * Visitor statistics with GoatCounter (https://www.goatcounter.com): page
+ * views, referrers, browsers and countries, without cookies or personal data,
+ * so the site needs no cookie banner. The dashboard is at GOATCOUNTER
+ * (src/lib/site.ts). count.js doesn't count visits from localhost, so
+ * `npm run dev`, `astro preview` and the tests are never counted.
+ * Replaced Google Tag Manager (Google Analytics + Google Ads tags) in
+ * December 2026; see README "Visitor statistics".
+ */
+import { GOATCOUNTER } from "../lib/site";
+---
+
+<script
+  is:inline
+  async
+  data-goatcounter={`${GOATCOUNTER}/count`}
+  src="https://gc.zgo.at/count.js"
+></script>

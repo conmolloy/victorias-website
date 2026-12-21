@@ -225,17 +225,18 @@ test("CV page renders the PDF", async ({ page }) => {
   ).toHaveAttribute("href", `${file}?v=${hash}`);
 });
 
-test("Google Tag Manager waits for the visitor", async ({ page }) => {
-  const gtm: string[] = [];
-  page.on("request", (r) => {
-    if (r.url().includes("googletagmanager.com/gtm.js")) gtm.push(r.url());
-  });
+test("visits are counted by GoatCounter, without cookies or Google tags", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
   await page.goto("/reviews.html");
   await page.waitForLoadState("load");
-  expect(gtm).toEqual([]); // not during page load
-  await page.mouse.wheel(0, 200); // first interaction
-  await expect.poll(() => gtm.length).toBe(1);
-  expect(gtm[0]).toContain("id=GTM-NXB648G");
+  await page.mouse.wheel(0, 200);
+  await page.waitForTimeout(500);
+  expect(requests).toContain("https://gc.zgo.at/count.js");
+  expect(requests.filter((u) => /google|doubleclick/.test(u))).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
 });
 
 test("home: name, tagline and the three casting buttons over the video", async ({
