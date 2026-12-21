@@ -32,6 +32,13 @@ export const SHARE_IMAGE = {
  */
 export const GOATCOUNTER = "https://victoriaadler.goatcounter.com";
 
+/**
+ * Proves to Google Search Console that the site is ours (a tag on the home
+ * page; public, not a secret). Removing it loses access to Search Console.
+ */
+export const GOOGLE_SITE_VERIFICATION =
+  "_59oQmWnIerykoG00ZguB8N9kDiDO1IsSmMF_29jWdI";
+
 /** Victoria's profiles elsewhere: navbar logos and structured data (sameAs). */
 export const PROFILES = [
   {
