@@ -158,12 +158,24 @@ const SIGN_IN_HELP = `
     <li>Open <a href="/admin/" target="_blank" rel="noopener">the editing screen</a> and sign in.</li>
     <li>Come back to this tab and press Send again.</li>
   </ol>`;
-const PERMISSION_HELP = `
-  <p class="fb-error">GitHub said no: the sign-in token can't create issues yet.</p>
+// a classic token: a fine-grained one can't reach a repository owned by
+// another person's account (Victoria is a collaborator here)
+const NEW_TOKEN_STEPS = `
+    <li>On GitHub: Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token (classic). Tick <b>public_repo</b>, choose an expiry, Generate, copy it.</li>
+    <li>Open <a href="/admin/" target="_blank" rel="noopener">the editing screen</a>, sign out (top right) and sign in with the new token.</li>`;
+// 401: GitHub doesn't accept the token at all (expired, deleted or
+// regenerated) – a missing permission is 403/404 instead
+const EXPIRED_HELP = `
+  <p class="fb-error">The editing screen's sign-in has run out (the token expired or was changed).</p>
   <ol>
-    <li>On GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens → your token for this site → Edit.</li>
-    <li>Repository permissions → <b>Issues: Read and write</b> (keep Contents: Read and write). Save.</li>
-    <li>Press Send again. (A new token? Sign in again at <a href="/admin/" target="_blank" rel="noopener">the editing screen</a>.)</li>
+${NEW_TOKEN_STEPS}
+    <li>Come back to this tab and press Send again.</li>
+  </ol>`;
+const PERMISSION_HELP = `
+  <p class="fb-error">GitHub said no: the sign-in token can't create issues on this site.</p>
+  <ol>
+${NEW_TOKEN_STEPS}
+    <li>Come back to this tab and press Send again.</li>
   </ol>`;
 
 export function initFeedback(): void {
@@ -304,7 +316,12 @@ export function initFeedback(): void {
       try {
         await ensureLabel(auth).catch(() => {});
         const res = await github("/issues", auth, issue);
-        if (res.status === 401 || res.status === 403 || res.status === 404) {
+        if (res.status === 401) {
+          status.innerHTML = EXPIRED_HELP;
+          send.disabled = false;
+          return;
+        }
+        if (res.status === 403 || res.status === 404) {
           status.innerHTML = PERMISSION_HELP;
           send.disabled = false;
           return;
