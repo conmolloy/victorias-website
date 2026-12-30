@@ -1,6 +1,6 @@
 // usage: node behave.js <baseUrl>
 // Functional checks for every page: errors, failed requests, mobile menu,
-// navbar shrink on scroll, smooth-scroll links, CV PDF rendering, icons,
+// navbar shrink on scroll, smooth-scroll links, CV credits, icons,
 // gallery video previews.
 const puppeteer = require("puppeteer-core");
 const base = process.argv[2];
@@ -125,15 +125,9 @@ const PAGES = ["index", "gallery", "headshot", "resume", "reviews", "showreel"];
         : "FAIL no iframe";
     }
     if (name === "resume") {
-      await new Promise((res) => setTimeout(res, 3000));
-      r.pdf = await p.evaluate(() => {
-        const c = document.querySelector("canvas");
-        if (!c || !c.width) return "no canvas";
-        const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
-        let ink = 0;
-        for (let i = 0; i < d.length; i += 40) if (d[i] < 200) ink++;
-        return ink > 100 ? `rendered ${c.width}x${c.height}` : "blank";
-      });
+      r.credits = await p.evaluate(
+        () => document.querySelectorAll(".cv-credit").length,
+      );
     }
     r.errors = errors;
     r.failed = failed.filter(

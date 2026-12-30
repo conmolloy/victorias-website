@@ -1,1 +1,108 @@
+# The CV page (src/pages/resume.astro) – editable at /admin → CV.
+# `file` is the PDF behind every "Download CV" button; `sections` are the
+# credits shown as text on the page. Change both when the CV changes.
 file: /assets/cv/VICTORIA ADLER CV 2025.pdf
+sections:
+  - heading: Theatre
+    credits:
+      - title: A Christmas Carol
+        role: Bob Cratchit / Ghost of Christmas Past
+        company: Shadow Road Productions
+        director: Emma King-Farlow
+        year: "2025"
+      - title: Treasure Island
+        role: Doctor / Israel Hands
+        company: Shadow Road Productions
+        director: Emma King-Farlow
+        year: "2024"
+      - title: Robin Hood
+        role: Robin Hood
+        company: Splats Entertainment
+        director: Mike Redwood
+        year: "2024"
+      - title: "Macbeth: Sleep No More"
+        role: Macduff
+        company: Shadow Road Productions, Edinburgh Fringe Festival
+        director: Emma King-Farlow
+        year: "2023"
+      - title: The Wanderer
+        role: Frigg
+        company: Frisky Halfspeed Productions
+        director: Rebecca Nyström
+        year: "2023"
+      - title: The Tempest
+        role: Ariel / Caliban
+        company: Shakespeare in a Suitcase
+        director: Mike Redwood
+        year: "2023"
+      - title: A Midsummer Night’s Dream
+        role: Hippolyta / Titania
+        company: Teatro do Avesso
+        director: Constança De Jesus
+        year: "2023"
+      - title: The Pirate Circus
+        role: Nutter
+        company: Splats Entertainment
+        director: Mike Redwood
+        year: "2023"
+      - title: Romeo & Juliet
+        role: Juliet / Tybalt
+        company: Shakespeare in a Suitcase
+        director: Mike Redwood
+        year: "2023"
+      - title: "Macbeth: Something Wicked This Way Comes"
+        role: First Witch
+        company: Shadow Road Productions
+        director: Emma King-Farlow
+        year: "2023"
+      - title: Jack & Jill and the Beanstalk
+        role: Jill
+        company: Splats Entertainment
+        director: Leigh Farrant
+        year: "2022"
+      - title: A Midsummer Night’s Dream
+        role: Hermia / Helena
+        company: Shakespeare in a Suitcase
+        director: Leigh Farrant
+        year: "2022"
+      - title: Tamerlano
+        role: Zaida
+        company: Cambridge Handel Opera Co.
+        director: Dionysus Kyropoulos
+        year: "2022"
+  - heading: Film & TV
+    credits:
+      - title: Ren (Season 3)
+        role: Fight Prep Team
+        company: Mythica Entertainment
+        director: Kate Madison
+        year: "2024"
+      - title: Campingjävlar (Pilot)
+        role: Caroline
+        company: SVT
+        director: Mike Syrén
+        year: "2024"
+      - title: "HR Sketch: Enköpings Kommun"
+        role: Tina
+        company: Filmfinity Studios
+        director: Ola Almén
+        year: "2024"
+      - title: The Governess
+        role: Miss Proudlock
+        company: Lumino Films
+        director: Jane Sanger
+        year: "2023"
+  - heading: Training
+    credits:
+      - title: Luleå Theatre Academy
+        role: Introduction to Acting (MOOC)
+        year: "2023"
+      - title: The School of the Science of Acting
+        role: Acting & Directing
+        year: 2017–2021
+      - title: JRP New England
+        role: Film technique, Commercial, Monologue & Drama
+        year: 2013–2014
+      - title: Stockholm Art School
+        role: Theatre
+        year: 2010–2013

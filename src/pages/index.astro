@@ -5,7 +5,7 @@ import Contact from "../components/Contact.astro";
 import PersonSchema from "../components/PersonSchema.astro";
 import ReviewCard from "../components/reviews/ReviewCard.astro";
 import { getEntry } from "astro:content";
-import { cvFile, paragraphs, publicAsset } from "../lib/media";
+import { cvFile, imageSize, paragraphs, publicAsset } from "../lib/media";
 import { caption, reviewRows } from "../lib/reviews";
 import { GOOGLE_SITE_VERIFICATION } from "../lib/site";
 
@@ -100,6 +100,7 @@ const cvHref = cvFile(cv.file);
           class="headshot"
           alt={home.photo.alt}
           src={publicAsset(home.photo.file)}
+          {...imageSize(home.photo.file)}
         />
 
         <br />
@@ -149,5 +150,5 @@ const cvHref = cvFile(cv.file);
     </div>
   </section>
 
-  <Contact phone={home.contact.phone} email={home.contact.email} />
+  <Contact contact={home.contact} agent={home.agent} />
 </BaseLayout>

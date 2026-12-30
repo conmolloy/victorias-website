@@ -128,6 +128,31 @@ collections:
                 widget: string
                 pattern:
                   ["^[^@ ]+@[^@ ]+[.][^@ ]+$", "Must be an email address"]
+          - name: agent
+            label: Agent
+            widget: object
+            required: false
+            hint: Shown under Contact Me and at the top of the "At a glance" card.
+            fields:
+              - name: name
+                label: Agency
+                widget: string
+              - name: url
+                label: Your page on the agency's site
+                widget: string
+                pattern:
+                  ["^https?://", "Must be a web address starting with https://"]
+              - name: phone
+                label: Agency phone number
+                widget: string
+                required: false
+                hint: Digits (spaces are fine), e.g. 020 7946 0000
+              - name: email
+                label: Agency email address
+                widget: string
+                required: false
+                pattern:
+                  ["^[^@ ]+@[^@ ]+[.][^@ ]+$", "Must be an email address"]
 
   - name: cv
     label: CV
@@ -157,6 +182,48 @@ collections:
             format: YYYY-MM-DD
             required: false
             hint: Only shown here, to keep track of which CV is up.
+          - name: sections
+            label: Credits on the page
+            label_singular: Section
+            widget: list
+            collapsed: true
+            min: 1
+            summary: "{{fields.heading}}"
+            hint: The CV as text. When you upload a new PDF, add the new credits here too.
+            fields:
+              - name: heading
+                label: Heading
+                widget: string
+                hint: e.g. "Theatre", "Film & TV", "Training"
+              - name: credits
+                label: Credits (newest first)
+                label_singular: Credit
+                widget: list
+                add_to_top: true
+                collapsed: true
+                min: 1
+                summary: "{{fields.year}} – {{fields.title}}"
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                    hint: The show or film – or the school, under Training
+                  - name: role
+                    label: Role
+                    widget: string
+                    hint: e.g. "Macduff" – or the course, under Training
+                  - name: company
+                    label: Company
+                    widget: string
+                    required: false
+                  - name: director
+                    label: Director
+                    widget: string
+                    required: false
+                  - name: year
+                    label: Year
+                    widget: string
+                    hint: e.g. 2025 or 2017–2021
 
   - name: showreel
     label: Showreel

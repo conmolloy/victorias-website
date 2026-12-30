@@ -331,6 +331,11 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       cdnjs in `<head>` – a slow CDN reply (20–30 s when the tests ran in
       parallel) left the whole page blank and timed out the CV page's tests.
       The editing screen's preview (`public/admin/preview.js`) still uses cdnjs
+- [x] CV page as text (2026-12-30): the credits come from `cv.yaml`, with the
+      PDF to download; it was a picture of the PDF, too small to read on a
+      phone. `pdfjs-dist` is gone from the site (the preview still uses cdnjs)
+- [x] Agency and contact details (2026-12-30): "Contact" in the menu, phone and
+      email written out, the agency under them and on "At a glance"
 - [x] Feedback-mode tests wait for the feedback bar before clicking: its code
       loads on demand, and under a full parallel run a click could land
       before it had, so the comment box never opened

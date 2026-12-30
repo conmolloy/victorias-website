@@ -4,8 +4,8 @@
  *   gallery.yaml    shows, misc/dance photos, audio, videos, certificates
  *   headshots.yaml  headshot shoots
  *   reviews.yaml    press reviews (some also on the home page), coaching reviews
- *   home.yaml       home page: tagline, photo, about text, contact details
- *   cv.yaml         the CV page's PDF
+ *   home.yaml       home page: tagline, photo, about text, contact details, agent
+ *   cv.yaml         the CV page: the PDF and the credits shown as text
  *   showreel.yaml   the showreel's chapters (buttons that jump to a scene)
  *   casting.yaml    the "At a glance" card (playing age, height, skills...)
  *
@@ -26,6 +26,10 @@ const yamlFile = (name: string) =>
   });
 
 const text = z.string().trim().min(1);
+
+const phone = text.regex(/^[+\d][\d ]+$/, {
+  message: "A phone number: digits and spaces, e.g. 07988 448247",
+});
 
 /**
  * A photo/audio path as written in the content files, "/assets/…" (the
@@ -186,12 +190,21 @@ const home = defineCollection({
       bio: text,
       contact: z
         .object({
-          phone: text.regex(/^[+\d][\d ]+$/, {
-            message: "A phone number: digits and spaces, e.g. 07988 448247",
-          }),
+          phone,
           email: z.email(),
         })
         .strict(),
+      /** her agency: in Contact Me and on the "At a glance" card */
+      agent: z
+        .object({
+          name: text,
+          /** her page on the agency's site */
+          url: z.url(),
+          phone: phone.optional(),
+          email: z.email().optional(),
+        })
+        .strict()
+        .optional(),
     })
     .strict(),
 });
@@ -208,6 +221,32 @@ const cv = defineCollection({
       ),
       /** when the CV was last updated, e.g. 2025-03-01 (for the editing screen) */
       updated: z.iso.date().optional(),
+      /** the credits shown as text on the page, e.g. Theatre, Training */
+      sections: z
+        .array(
+          z
+            .object({
+              heading: text,
+              credits: z
+                .array(
+                  z
+                    .object({
+                      /** the show or film (or, under Training, the school) */
+                      title: text,
+                      /** her role (or the course) */
+                      role: text,
+                      company: text.optional(),
+                      director: text.optional(),
+                      /** a year or years, e.g. 2025 or 2017–2021 */
+                      year: z.coerce.string().pipe(text),
+                    })
+                    .strict(),
+                )
+                .min(1),
+            })
+            .strict(),
+        )
+        .min(1),
     })
     .strict(),
 });

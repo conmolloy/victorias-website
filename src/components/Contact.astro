@@ -1,68 +1,59 @@
 ---
 /**
- * "Contact Me" section at the bottom of the home page: phone and email
- * icons over the stage photo (details from src/content/home.yaml).
+ * "Contact Me" section at the bottom of the home page, over the stage photo:
+ * Victoria's phone and email, and her agency's (from src/content/home.yaml).
+ * The menu's "Contact" link comes here from every page (/#contact).
  */
-interface Props {
-  phone: string;
-  email: string;
-}
+import type { CollectionEntry } from "astro:content";
 
-const { phone, email } = Astro.props;
+type Props = Pick<CollectionEntry<"home">["data"], "contact" | "agent">;
+
+const { contact, agent } = Astro.props;
+const tel = (phone: string) => `tel:${phone.replace(/ /g, "")}`;
 ---
 
 <section class="text-center content-section contact-me" id="contact">
-  <div class="section">
-    <div class="row contact-section">
-      <div class="col">
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <h2 class="contact-me-text">Contact Me</h2>
-        <br />
-        <ul class="banner-social-icon">
-          <li class="list-inline-item">
-            <a href={`tel:${phone.replace(/ /g, "")}`} aria-label="Phone">
-              <i class="fa fa-phone fa-2x contact-icon"></i>{" "}
-            </a>
-          </li>
-
-          <li class="list-inline-item">
-            <a href={`mailto:${email}`} aria-label="Email">
-              <i class="fa fa-envelope fa-2x contact-icon"></i>{" "}
-            </a>
-          </li>
-
-          <!-- <li class="list-inline-item">
-                  <a href="https://www.spotlight.com/0456-8977-3433" ><img class="logo-big" src="assets/img/logos/spotlight.png"></a>
-                </li>
-                <li class="list-inline-item"><a href="https://www.imdb.com/name/nm8555965/?ref_=nmbio_bio_nm" ><img class="logo-big" src="assets/img/logos/imdb.webp"></a></li>
-                <li class="list-inline-item"><a href="https://www.facebook.com/victoriaadlers" ><img class="logo-big" src="assets/img/logos/facebook.webp"></a></li>  -->
+  <div class="contact-section">
+    <h2 class="contact-me-text">Contact Me</h2>
+    <ul class="contact-links">
+      <li>
+        <a href={tel(contact.phone)}>
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          {contact.phone}
+        </a>
+      </li>
+      <li>
+        <a href={`mailto:${contact.email}`}>
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          {contact.email}
+        </a>
+      </li>
+    </ul>
+    {agent && (
+      <div class="contact-agent">
+        <h3>Agent</h3>
+        <p>
+          <a href={agent.url}>{agent.name}</a>
+        </p>
+        <ul class="contact-links">
+          {agent.phone && (
+            <li>
+              <a href={tel(agent.phone)}>
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                {agent.phone}
+              </a>
+            </li>
+          )}
+          {agent.email && (
+            <li>
+              <a href={`mailto:${agent.email}`}>
+                <i class="fa fa-envelope" aria-hidden="true"></i>
+                {agent.email}
+              </a>
+            </li>
+          )}
         </ul>
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
       </div>
-    </div>
+    )}
   </div>
 </section>
