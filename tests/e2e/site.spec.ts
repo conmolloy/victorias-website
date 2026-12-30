@@ -195,27 +195,32 @@ test("gallery video previews load the player on click, same size", async ({
   await expect(previews).toHaveCount(6);
 });
 
-test("CV page renders the PDF", async ({ page }) => {
+test("CV page: every credit as text, and the PDF to download", async ({
+  page,
+}) => {
+  const cv = parse(readFileSync("src/content/cv.yaml", "utf8")) as {
+    file: string;
+    sections: { heading: string; credits: { title: string; role: string }[] }[];
+  };
   await page.goto("/resume.html");
-  const canvas = page.locator("#pdf-canvas");
-  await expect
-    .poll(() => canvas.evaluate((c: HTMLCanvasElement) => c.width), {
-      timeout: 15000,
-    })
-    .toBeGreaterThan(0);
-  // something was drawn (not a blank canvas)
-  const ink = await canvas.evaluate((c: HTMLCanvasElement) => {
-    const data = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
-    let dark = 0;
-    for (let i = 0; i < data.length; i += 40) if (data[i] < 200) dark++;
-    return dark;
-  });
-  expect(ink).toBeGreaterThan(100);
+  for (const { heading, credits } of cv.sections) {
+    const section = page.locator(".cv-section", {
+      has: page.getByRole("heading", { name: heading, exact: true, level: 2 }),
+    });
+    await expect(section.locator("h3")).toHaveText(credits.map((c) => c.title));
+    await expect(section.locator("h3 + p")).toHaveText(
+      credits.map((c) => c.role),
+    );
+  }
+  // the card doesn't link to the page it's on
+  await expect(page.getByRole("link", { name: "Full CV" })).toHaveCount(0);
+  // the download button is clear of the text
+  const button = (await page.locator("#download-link").boundingBox())!;
+  const first = (await page.locator(".cv-section").first().boundingBox())!;
+  expect(button.y + button.height).toBeLessThanOrEqual(first.y);
   // the file in src/content/cv.yaml, versioned with its content hash so a
   // new CV beats the browser cache
-  const file = (
-    parse(readFileSync("src/content/cv.yaml", "utf8")) as { file: string }
-  ).file.replace(/^\//, "");
+  const file = cv.file.replace(/^\//, "");
   const hash = createHash("md5")
     .update(readFileSync(`public/${file}`))
     .digest("hex")
@@ -223,6 +228,84 @@ test("CV page renders the PDF", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Download CV (PDF)" }),
   ).toHaveAttribute("href", `${file}?v=${hash}`);
+});
+
+test("contact details: written out on the home page, one click from every page", async ({
+  page,
+  isMobile,
+}) => {
+  const { contact, agent } = parse(
+    readFileSync("src/content/home.yaml", "utf8"),
+  ) as Record<
+    "contact" | "agent",
+    { name: string; url: string; phone: string; email: string }
+  >;
+  await page.goto("/gallery.html");
+  if (isMobile) await page.locator(".navbar-toggler").click();
+  await page
+    .locator("#navbarResponsive")
+    .getByRole("link", { name: "Contact", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/#contact$/);
+  const section = page.locator("#contact");
+  for (const { phone, email } of [contact, agent]) {
+    const call = section.getByRole("link", { name: phone });
+    await expect(call).toBeInViewport();
+    await expect(call).toHaveAttribute(
+      "href",
+      `tel:${phone.replace(/ /g, "")}`,
+    );
+    const write = section.getByRole("link", { name: email });
+    await expect(write).toBeInViewport();
+    await expect(write).toHaveAttribute("href", `mailto:${email}`);
+  }
+  await expect(section.getByRole("link", { name: agent.name })).toHaveAttribute(
+    "href",
+    agent.url,
+  );
+  // and on the "At a glance" card
+  const card = page.getByRole("region", { name: "At a glance" });
+  await expect(card.getByRole("link", { name: agent.name })).toHaveAttribute(
+    "href",
+    agent.url,
+  );
+});
+
+test("the menu fits on one line on laptops, and is a menu button on tablets", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "wider screens only");
+  await page.goto("/headshot.html");
+  const button = page.locator(".navbar-toggler");
+  for (const width of [768, 991]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(button).toBeVisible();
+    await expect(page.locator("#navbarResponsive")).toBeHidden();
+  }
+  for (const width of [992, 1024, 1199, 1200, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(button).toBeHidden();
+    // her name, the page links and the logos, left to right: none overlaps
+    // the next or runs off the screen (the bar is fixed, so the page itself
+    // wouldn't scroll sideways)
+    const boxes = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          ".navbar-brand, #navbarResponsive a:not(:has(img)), #navbarResponsive img",
+        ),
+      ].map((el) => {
+        const { left, right, top, bottom } = el.getBoundingClientRect();
+        return { left, right, middle: (top + bottom) / 2 };
+      }),
+    );
+    expect(boxes.length).toBe(11);
+    for (const [i, box] of boxes.entries()) {
+      const next = boxes[i + 1]?.left ?? width;
+      expect(box.right, `item ${i} at ${width}px`).toBeLessThanOrEqual(next);
+      expect(Math.abs(box.middle - boxes[0]!.middle)).toBeLessThan(12);
+    }
+  }
 });
 
 test("visits are counted by GoatCounter, without cookies or Google tags", async ({

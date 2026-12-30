@@ -1,7 +1,7 @@
 ---
 /**
  * Fixed top navbar (Bootstrap 5 / Grayscale theme). Collapses into the
- * hamburger menu below 768px (Bootstrap's collapse plugin) and shrinks after
+ * hamburger menu below 992px (Bootstrap's collapse plugin) and shrinks after
  * scrolling (the script at the end).
  *
  * "Home" is always the highlighted (active) link, on every page, as on the
@@ -22,10 +22,12 @@ const pages = [
   { href: "headshot", label: "Portfolio" },
   { href: "gallery", label: "Gallery" },
   { href: "reviews", label: "Reviews" },
+  // the section at the bottom of the home page
+  { href: "/#contact", label: "Contact" },
 ];
 ---
 
-<nav class="navbar navbar-light navbar-expand-md fixed-top" id="mainNav">
+<nav class="navbar navbar-light navbar-expand-lg fixed-top" id="mainNav">
   <div class="container">
     <a class="navbar-brand js-scroll-trigger" href={brandHref}>
       Victoria Adler

@@ -47,9 +47,7 @@ CMS.registerPreviewStyle(
   .reviews-page { padding-top: 1rem; }
   /* the page's room for the fixed navbar: the preview has no navbar */
   body { padding-top: 0 !important; }
-  /* the CV page's own styles (src/pages/resume.astro) */
-  #pdf-container { position: relative; background: var(--panel); color: var(--text); padding: 20px; }
-  #download-link { position: absolute; top: 10%; right: 5%; }
+  /* the PDF under the CV page's credits: only in the preview */
   #pdf-canvas { width: 100%; height: auto; }
 `,
   { raw: true },
@@ -107,10 +105,31 @@ const Photo = ({ photo = {}, kind, keyPath, getAsset }) =>
 
 /* ---------- home page (src/pages/index.astro + Contact.astro) ---------- */
 
+/** phone and email, each with its icon, as in Contact.astro */
+const ContactLinks = ({ of, keyPath }) => html`
+  <ul className="contact-links">
+    ${[
+      ["phone", "fa-phone", "tel:"],
+      ["email", "fa-envelope", "mailto:"],
+    ]
+      .filter(([field]) => of[field])
+      .map(
+        ([field, icon, scheme]) => html`
+          <li key=${field} data-key-path=${`${keyPath}.${field}`}>
+            <a href=${scheme + String(of[field]).replace(/ /g, "")}>
+              <i className=${`fa ${icon}`}></i>${" "}${of[field]}
+            </a>
+          </li>
+        `,
+      )}
+  </ul>
+`;
+
 const HomePreview = ({ entry, getAsset }) => {
   const d = dataOf(entry);
   const photo = d.photo || {};
   const contact = d.contact || {};
+  const agent = d.agent;
   const buttons = d.buttons || {};
   return html`
     <div className="header-container">
@@ -178,32 +197,20 @@ const HomePreview = ({ entry, getAsset }) => {
       id="contact"
       data-key-path="contact"
     >
-      <div className="section">
-        <div className="row contact-section">
-          <div className="col">
-            <br /><br /><br /><br /><br /><br />
-            <h2 className="contact-me-text">Contact Me</h2>
-            <br />
-            <ul className="banner-social-icon">
-              <li className="list-inline-item" data-key-path="contact.phone">
-                <a
-                  href=${`tel:${String(contact.phone || "").replace(/ /g, "")}`}
-                >
-                  <i className="fa fa-phone fa-2x contact-icon"></i>
-                </a>
-              </li>
-              <li className="list-inline-item" data-key-path="contact.email">
-                <a href=${`mailto:${contact.email || ""}`}>
-                  <i className="fa fa-envelope fa-2x contact-icon"></i>
-                </a>
-              </li>
-            </ul>
-            <p className="cms-note">
-              Phone: ${contact.phone} · Email: ${contact.email}
-            </p>
-            <br /><br /><br /><br /><br /><br />
-          </div>
-        </div>
+      <div className="contact-section">
+        <h2 className="contact-me-text">Contact Me</h2>
+        <${ContactLinks} of=${contact} keyPath="contact" />
+        ${
+          agent && agent.name
+            ? html`<div className="contact-agent" data-key-path="agent">
+                <h3>Agent</h3>
+                <p data-key-path="agent.name">
+                  <a href=${agent.url}>${agent.name}</a>
+                </p>
+                <${ContactLinks} of=${agent} keyPath="agent" />
+              </div>`
+            : ""
+        }
       </div>
     </section>
   `;
@@ -661,7 +668,8 @@ const ReviewsPreview = ({ entry }) => {
 
 /* ---------- CV page (src/pages/resume.astro) ---------- */
 
-// PDF.js, the same version and viewer as the real page, loaded on first use
+// The page shows the credits as text; the PDF is drawn under them here (only
+// in the preview) to check the right file is up. PDF.js loads on first use.
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/";
 let pdfjs;
 const loadPdfjs = () =>
@@ -677,7 +685,7 @@ const loadPdfjs = () =>
     document.head.append(script);
   }));
 
-/** draw the PDF's first page on the canvas, as the real page does */
+/** draw the PDF's first page on the canvas */
 const drawPdf = (canvas, url) => {
   if (!canvas || canvas.dataset.url === url) return;
   canvas.dataset.url = url;
@@ -708,40 +716,67 @@ const CvPreview = ({ entry, getAsset }) => {
   const file = d.file ? String(d.file) : "";
   const name = file.startsWith("blob:") ? "" : file.split("/").pop();
   return html`
-    <div className="header-container">
-      <section className="projects-clean dark">
-        <div className="container" id="pdf-container">
-          <p className="cms-note" data-key-path="file">
-            ${
-              !file
-                ? "No CV chosen yet"
-                : name
-                  ? `File: ${name}`
-                  : "New CV (not saved yet)"
-            }${d.updated ? ` · last updated ${d.updated}` : ""}
-          </p>
-          ${
-            pdf
-              ? html`
-                  <a
-                    id="download-link"
-                    className="btn btn-dark"
-                    href=${pdf}
-                    download=${name}
-                    data-key-path="file"
-                  >
-                    Download CV (PDF)
-                  </a>
-                  <canvas
-                    id="pdf-canvas"
-                    ref=${(canvas) => drawPdf(canvas, pdf)}
-                    data-key-path="file"
-                  ></canvas>
-                `
-              : html`<${Missing} what="(no CV yet)" />`
-          }
+    <div className="container">
+      <div className="cv">
+        <div className="cv-header">
+          <h1>CV</h1>
+          <span className="dark-btn" data-key-path="file"
+            >Download CV (PDF)</span
+          >
         </div>
-      </section>
+        ${(d.sections || []).map(
+          (section, i) => html`
+            <section
+              className="cv-section"
+              key=${i}
+              data-key-path=${`sections.${i}`}
+            >
+              <h2>${section.heading}</h2>
+              <ul>
+                ${(section.credits || []).map(
+                  (credit, j) => html`
+                    <li
+                      className="cv-credit"
+                      key=${j}
+                      data-key-path=${`sections.${i}.credits.${j}`}
+                    >
+                      <span className="cv-year">${credit.year}</span>
+                      <div>
+                        <h3>${credit.title}</h3>
+                        <p>${credit.role}</p>
+                      </div>
+                      <div className="cv-company">
+                        ${credit.company ? html`<p>${credit.company}</p>` : ""}
+                        ${
+                          credit.director
+                            ? html`<p>Dir. ${credit.director}</p>`
+                            : ""
+                        }
+                      </div>
+                    </li>
+                  `,
+                )}
+              </ul>
+            </section>
+          `,
+        )}
+      </div>
+      <p className="cms-note" data-key-path="file">
+        The “At a glance” card comes next on the real page. The PDF behind the
+        Download button:${" "}
+        ${
+          !file ? "no CV chosen yet" : name ? name : "new CV (not saved yet)"
+        }${d.updated ? ` · last updated ${d.updated}` : ""}
+      </p>
+      ${
+        pdf
+          ? html`<canvas
+              id="pdf-canvas"
+              ref=${(canvas) => drawPdf(canvas, pdf)}
+              data-key-path="file"
+            ></canvas>`
+          : html`<${Missing} what="(no CV yet)" />`
+      }
     </div>
   `;
 };
@@ -789,7 +824,8 @@ const CastingPreview = ({ entry }) => {
   return html`
     <div className="container">
       <p className="cms-note">
-        Shown on the home page (under the header video) and under the showreel.
+        Shown on the home page (under the header video), under the showreel and
+        on the CV page. Its “Represented by” line comes from Home page → Agent.
       </p>
       <section className="casting">
         <h2 className="casting-title">At a glance</h2>
@@ -829,7 +865,10 @@ const CastingPreview = ({ entry }) => {
         }
         <div className="casting-footer">
           ${note ? html`<p className="casting-note" data-key-path="note">${note}</p>` : ""}
-          <span className="casting-cv">Full CV</span>
+          <div className="casting-actions">
+            <span className="dark-btn">Contact</span>
+            <span className="dark-btn">Full CV</span>
+          </div>
         </div>
       </section>
     </div>

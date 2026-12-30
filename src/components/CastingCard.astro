@@ -2,19 +2,31 @@
 /**
  * "At a glance": the facts a casting director looks for (playing age, height,
  * accents...) and skills in groups, from src/content/casting.yaml (editable
- * at /admin → Casting details). On the home page under the header video, and
- * under the showreel. Its preview in the editing screen is in
+ * at /admin → Casting details), with her agency (src/content/home.yaml). On
+ * the home page under the header video, under the showreel and on the CV page. Its preview in the editing screen is in
  * public/admin/preview.js (CastingPreview there): keep the two in step.
  */
 import { getEntry } from "astro:content";
 
+interface Props {
+  /** the "Full CV" button (not on the CV page itself) */
+  cvLink?: boolean;
+}
+
+const { cvLink = true } = Astro.props;
 const { details, skills, note } = (await getEntry("casting", "casting"))!.data;
+const { agent } = (await getEntry("home", "home"))!.data;
 ---
 
 <section class="casting" aria-labelledby="casting-title">
   <h2 class="casting-title" id="casting-title">
     At a glance
   </h2>
+  {agent && (
+    <p class="casting-agent">
+      Represented by <a href={agent.url}>{agent.name}</a>
+    </p>
+  )}
   <dl class="casting-details">
     {details.map(({ label, value }) => (
       <div class="casting-detail">
@@ -39,8 +51,15 @@ const { details, skills, note } = (await getEntry("casting", "casting"))!.data;
   )}
   <div class="casting-footer">
     {note && <p class="casting-note">{note}</p>}
-    <a class="casting-cv" href="resume">
-      Full CV
-    </a>
+    <div class="casting-actions">
+      <a class="dark-btn js-scroll-trigger" href="/#contact">
+        Contact
+      </a>
+      {cvLink && (
+        <a class="dark-btn" href="resume">
+          Full CV
+        </a>
+      )}
+    </div>
   </div>
 </section>

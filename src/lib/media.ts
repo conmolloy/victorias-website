@@ -60,6 +60,14 @@ export function webpSize(file: string): { width: number; height: number } {
   throw new Error(`${file}: unknown WebP format ${chunk}`);
 }
 
+/**
+ * width/height attributes for a .webp in public/, so the page doesn't move
+ * when it loads (other formats: none).
+ */
+export function imageSize(path: string): { width?: number; height?: number } {
+  return path.endsWith(".webp") ? webpSize(publicFile(path)) : {};
+}
+
 /** An audio file in public/, checked to exist; returns src and MIME type. */
 export function audioFile(path: string): { src: string; type: string } {
   if (!existsSync(publicFile(path)))

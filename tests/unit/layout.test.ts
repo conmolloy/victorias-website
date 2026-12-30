@@ -137,6 +137,7 @@ describe("Navbar", () => {
       "headshot",
       "gallery",
       "reviews",
+      "/#contact",
       "https://www.spotlight.com/0456-8977-3433",
       "https://www.imdb.com/name/nm8555965/?ref_=nmbio_bio_nm",
       "https://www.instagram.com/vickanadler",

@@ -55,13 +55,13 @@ files in `src/content/` – you never need to touch the HTML to change the
 about text, add a show, photos, a review or a video, or put up a new CV. Victoria can edit them in the browser with the
 [editing screen](#the-editing-screen-admin); they can also be edited directly:
 
-| File                         | What's in it                                                                                        |
-| ---------------------------- | --------------------------------------------------------------------------------------------------- |
-| `src/content/gallery.yaml`   | shows (photos, company, role), "Misc" and dance photos, voice reels, songs, videos, certificates    |
-| `src/content/headshots.yaml` | headshot shoots                                                                                     |
-| `src/content/reviews.yaml`   | press reviews (and which ones the home page shows), archery coaching reviews                        |
-| `src/content/home.yaml`      | home page: the line under her name, the photo next to the text, the about text, contact phone/email |
-| `src/content/cv.yaml`        | the CV page's PDF (in `public/assets/cv/`) and when it was last updated                             |
+| File                         | What's in it                                                                                               |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `src/content/gallery.yaml`   | shows (photos, company, role), "Misc" and dance photos, voice reels, songs, videos, certificates           |
+| `src/content/headshots.yaml` | headshot shoots                                                                                            |
+| `src/content/reviews.yaml`   | press reviews (and which ones the home page shows), archery coaching reviews                               |
+| `src/content/home.yaml`      | home page: the line under her name, the photo next to the text, the about text, contact phone/email, agent |
+| `src/content/cv.yaml`        | the CV page: the PDF (in `public/assets/cv/`), when it was last updated, and the credits as text           |
 
 ### The editing screen (`/admin`)
 
@@ -96,11 +96,14 @@ reorder (drag) and change, with photo uploads.
 - **A new CV:** open **CV**, click **Replace** under the current one,
   then **Upload** and pick the PDF (in Word: _File → Save As → PDF_ first –
   only PDFs are accepted), **Insert**, click **Today** under _Last updated_,
-  and **Save**. The preview shows its first page, as the CV page does. The
+  and **Save**. The page shows the credits as text, so add new ones under
+  **Credits on the page** too; the preview shows the PDF below them. The
   file is renamed for the web (e.g. "Victoria Adler CV 2026.pdf" becomes
   `victoria-adler-cv-2026.pdf`). Visitors who saw the old CV get the new one
   straight away, even if the new file has the same name. The old PDF stays
   in the media library but isn't linked from anywhere.
+- **Agent and contact details:** **Home page → Contact Me** and **Agent**.
+  The agency also shows on the “At a glance” card.
 - **Made a mistake?** Change it back and save again. Every save is kept, so
   nothing is lost: an older version can also be brought back from the
   file's history on GitHub (or ask Conor). If a save had a problem – say a
@@ -247,15 +250,20 @@ bio: |
   A blank line starts the next paragraph.
   A single line break stays a line break.
 contact:
-  phone: "07988448247" # keep the quotes, or the leading 0 is lost
+  phone: 07988 448247 # keep the space (or add quotes), or the leading 0 is lost
   email: victoriaadlers@gmail.com
+agent: # optional; phone and email too
+  name: International Actors London
+  url: https://ialagency.com/portfolio/victoria-adler-swedish/
+  phone: 020 7125 0539
+  email: ialagents@gmail.com
 ```
 
 ### "At a glance" (casting details)
 
 In `src/content/casting.yaml` (editing screen: Casting details). It's shown on
-the home page under the header video and under the showreel. Short facts in
-order, skills in groups, and an optional line underneath:
+the home page under the header video, under the showreel and on the CV page.
+Its “Represented by” line is `agent` in `home.yaml`. Short facts in order, skills in groups, and an optional line underneath:
 
 ```yaml
 details:
@@ -291,6 +299,14 @@ point `src/content/cv.yaml` at it:
 ```yaml
 file: /assets/cv/victoria-adler-cv-2026.pdf
 updated: 2026-10-24 # optional, YYYY-MM-DD – only shown in the editor
+sections: # the credits shown as text on the page: keep in step with the PDF
+  - heading: Theatre
+    credits:
+      - title: Treasure Island
+        role: Doctor / Israel Hands
+        company: Shadow Road Productions # optional
+        director: Emma King-Farlow # optional
+        year: "2024"
 ```
 
 ### Add a show to the gallery
@@ -433,7 +449,7 @@ songs:
 | `/headshot`        | `src/pages/headshot.astro` | Headshots                                     |
 | `/gallery`         | `src/pages/gallery.astro`  | Production photos, audio clips and voicereels |
 | `/showreel`        | `src/pages/showreel.astro` | Showreel video                                |
-| `/resume`          | `src/pages/resume.astro`   | CV (PDF shown with PDF.js)                    |
+| `/resume`          | `src/pages/resume.astro`   | CV: credits as text, PDF to download          |
 | `/reviews`         | `src/pages/reviews.astro`  | Reviews                                       |
 
 Per-page settings are props on `BaseLayout`: `title`, `description` and
@@ -441,7 +457,7 @@ Per-page settings are props on `BaseLayout`: `title`, `description` and
 `preloads` (font files), `outfit` (extra stylesheet), `brandHref`,
 `bodyId`, `bodyClass`; extra `<head>` content goes in
 `slot="head"` / `slot="head-scripts"`, extra end-of-body scripts in
-`slot="scripts"` (see `resume.astro` and `gallery.astro`).
+`slot="scripts"`.
 
 ### Editing pages – Astro gotchas
 
@@ -453,7 +469,7 @@ Pages are mostly plain HTML, but:
 - A plain `<script>` is TypeScript that Astro bundles (and includes once
   per page, however often the component is used) – that's how the site's
   scripts are written. `<style>` and scripts that must stay exactly as
-  written (GoatCounter, the CV's PDF.js) need `is:inline`.
+  written (GoatCounter) need `is:inline`.
 - Link local CSS files with `v()` – `<link rel="stylesheet" href={v("assets/css/x.css")}>`
   (also `<script is:inline src={v("assets/js/x.js")}>` for a script file in
   `public/`) – so the address changes when the file does (browsers keep

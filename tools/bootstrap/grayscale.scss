@@ -84,8 +84,8 @@ $enable-dark-mode: false;
 @import "bootstrap/scss/utilities/api";
 
 // Bootstrap 4 behaviour the pages' markup still relies on
-.navbar-expand-md > .container {
-  @include media-breakpoint-down(md) {
+.navbar-expand-lg > .container {
+  @include media-breakpoint-down(lg) {
     padding-right: 0;
     padding-left: 0;
   }

@@ -5,4 +5,4 @@
  */
 /* Uses fontawesome-subset.woff2: only the icons the site uses (tools/subset_icons.py).
    Adding an icon? Re-run tools/trim-css, then tools/subset_icons.py. */
-@font-face{font-family:'FontAwesome';src:url('../fonts/fontawesome-subset.woff2') format('woff2');font-display:block;font-weight:normal;font-style:normal}.fa{display:inline-block;font:normal normal normal 14px/1 FontAwesome;font-size:inherit;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.fa-2x{font-size:2em}.fa-arrow-down:before{content:"\f063"}.fa-phone:before{content:"\f095"}.fa-bars:before{content:"\f0c9"}.fa-envelope:before{content:"\f0e0"}
+@font-face{font-family:'FontAwesome';src:url('../fonts/fontawesome-subset.woff2') format('woff2');font-display:block;font-weight:normal;font-style:normal}.fa{display:inline-block;font:normal normal normal 14px/1 FontAwesome;font-size:inherit;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.fa-arrow-down:before{content:"\f063"}.fa-phone:before{content:"\f095"}.fa-bars:before{content:"\f0c9"}.fa-envelope:before{content:"\f0e0"}
