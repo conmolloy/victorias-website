@@ -333,7 +333,9 @@ Gallery LCP is now limited by its full-size photos – see _Gallery thumbnails_.
       The editing screen's preview (`public/admin/preview.js`) still uses cdnjs
 - [x] CV page as text (2026-12-30): the credits come from `cv.yaml`, with the
       PDF to download; it was a picture of the PDF, too small to read on a
-      phone. `pdfjs-dist` is gone from the site (the preview still uses cdnjs)
+      phone. The PDF is
+      also drawn at the end of the page, by `pdfjs-dist`, loaded only on
+      scrolling there (the preview still uses cdnjs)
 - [x] Agency and contact details (2026-12-30): "Contact" in the menu, phone and
       email written out, the agency under them and on "At a glance"
 - [x] Feedback-mode tests wait for the feedback bar before clicking: its code

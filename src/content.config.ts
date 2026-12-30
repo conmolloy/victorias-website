@@ -5,7 +5,7 @@
  *   headshots.yaml  headshot shoots
  *   reviews.yaml    press reviews (some also on the home page), coaching reviews
  *   home.yaml       home page: tagline, photo, about text, contact details, agent
- *   cv.yaml         the CV page: the PDF and the credits shown as text
+ *   cv.yaml         the CV page: the PDF, a headshot and the credits as text
  *   showreel.yaml   the showreel's chapters (buttons that jump to a scene)
  *   casting.yaml    the "At a glance" card (playing age, height, skills...)
  *
@@ -221,6 +221,8 @@ const cv = defineCollection({
       ),
       /** when the CV was last updated, e.g. 2025-03-01 (for the editing screen) */
       updated: z.iso.date().optional(),
+      /** the headshot at the top of the page */
+      photo,
       /** the credits shown as text on the page, e.g. Theatre, Training */
       sections: z
         .array(

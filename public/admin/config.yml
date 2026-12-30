@@ -182,6 +182,10 @@ collections:
             format: YYYY-MM-DD
             required: false
             hint: Only shown here, to keep track of which CV is up.
+          - name: photo
+            label: Headshot at the top
+            widget: object
+            fields: *photo_fields
           - name: sections
             label: Credits on the page
             label_singular: Section
