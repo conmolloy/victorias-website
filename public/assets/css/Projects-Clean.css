@@ -760,13 +760,40 @@ img.headshot-photo {
 }
 .cv-header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: center;
-  justify-content: space-between;
+  gap: 28px;
+  align-items: flex-end;
 }
 .cv-header h1 {
-  margin: 0;
+  margin: 0 0 14px;
+}
+.cv-header .dark-btn {
+  display: inline-block;
+}
+.cv-photo {
+  flex-shrink: 0;
+  width: 200px;
+  height: auto;
+  border-radius: 4px;
+}
+/* the PDF, drawn: an empty A4 page until it's ready, so nothing jumps */
+.cv-pdf {
+  display: block;
+  max-width: 960px;
+  margin: 48px auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.cv-pdf:not(.drawn) {
+  overflow: hidden;
+  aspect-ratio: 210 / 297;
+}
+.cv-pdf[hidden] {
+  display: none;
+}
+.cv-pdf canvas {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .cv-section {
   margin-top: 40px;
@@ -811,6 +838,12 @@ img.headshot-photo {
   color: var(--muted);
 }
 @media (max-width: 767.98px) {
+  .cv-header {
+    gap: 18px;
+  }
+  .cv-photo {
+    width: 130px;
+  }
   .cv-credit {
     grid-template-columns: 84px minmax(0, 1fr);
     column-gap: 12px;

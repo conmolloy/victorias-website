@@ -1,17 +1,20 @@
 ---
 /**
- * CV: the credits as text (readable on a phone, searchable), with the PDF to
- * download. Both come from src/content/cv.yaml (editable at /admin → CV).
+ * CV: a headshot, the credits as text (readable on a phone, searchable) and
+ * the PDF itself, to download and shown at the end. All of it comes from
+ * src/content/cv.yaml (editable at /admin → CV).
  */
 import { getEntry } from "astro:content";
 import CastingCard from "../components/CastingCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { cvFile } from "../lib/media";
+import { photo as photoAttrs } from "../lib/photos";
 
 const cv = await getEntry("cv", "cv");
 if (!cv) throw new Error("src/content/cv.yaml is missing");
-const { file, sections } = cv.data;
+const { file, photo, sections } = cv.data;
 const pdf = cvFile(file);
+const headshot = await photoAttrs(photo.file);
 ---
 
 <BaseLayout
@@ -27,10 +30,18 @@ const pdf = cvFile(file);
   <div class="container">
     <div class="cv">
       <div class="cv-header">
-        <h1>CV</h1>
-        <a id="download-link" class="dark-btn" href={pdf} download>
-          Download CV (PDF)
-        </a>
+        <img
+          class="cv-photo"
+          alt={photo.alt}
+          {...headshot}
+          sizes="(min-width: 768px) 200px, 130px"
+        />
+        <div>
+          <h1>CV</h1>
+          <a id="download-link" class="dark-btn" href={pdf} download>
+            Download CV (PDF)
+          </a>
+        </div>
       </div>
       {sections.map(({ heading, credits }) => (
         <section class="cv-section">
@@ -56,5 +67,54 @@ const pdf = cvFile(file);
       ))}
     </div>
     <CastingCard cvLink={false} />
+    {/* the PDF's pages are drawn in here once it's scrolled to (below) */}
+    <a
+      class="cv-pdf"
+      id="cv-pdf"
+      href={pdf}
+      aria-label="Open the CV as a PDF"
+    ></a>
   </div>
 </BaseLayout>
+
+<script>
+  // Draws the PDF's pages as pictures (phones can't show a PDF inside a
+  // page). PDF.js is big, so it's only loaded when the reader gets near.
+  import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+  const holder = document.getElementById("cv-pdf") as HTMLAnchorElement;
+  /** drawn this wide, so it stays sharp when zoomed in on a phone */
+  const WIDTH = 1600;
+
+  async function draw() {
+    const { GlobalWorkerOptions, getDocument } = await import("pdfjs-dist");
+    GlobalWorkerOptions.workerSrc = workerSrc;
+    const pdf = await getDocument(holder.href).promise;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const scale = WIDTH / page.getViewport({ scale: 1 }).width;
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement("canvas");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      await page.render({ canvasContext: canvas.getContext("2d")!, viewport })
+        .promise;
+      holder.append(canvas);
+    }
+    holder.classList.add("drawn");
+  }
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      draw().catch((error: unknown) => {
+        // the download button still works: don't leave an empty box
+        console.error(error);
+        holder.hidden = true;
+      });
+    },
+    { rootMargin: "600px" },
+  );
+  observer.observe(holder);
+</script>

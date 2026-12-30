@@ -230,6 +230,40 @@ test("CV page: every credit as text, and the PDF to download", async ({
   ).toHaveAttribute("href", `${file}?v=${hash}`);
 });
 
+test("CV page: headshot at the top, and the PDF drawn once it's scrolled to", async ({
+  page,
+}) => {
+  const problems = watch(page);
+  const requests: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  await page.goto("/resume.html");
+  await page.waitForLoadState("load");
+  const photo = page.locator(".cv-photo");
+  await expect(photo).toBeInViewport({ ratio: 1 });
+  expect(
+    await photo.evaluate((img: HTMLImageElement) => img.naturalWidth),
+  ).toBeGreaterThan(0);
+  // nothing of the PDF is downloaded before it's needed
+  expect(requests.filter((u) => /\.pdf|pdf\.worker/.test(u))).toEqual([]);
+  const holder = page.locator("#cv-pdf");
+  await holder.scrollIntoViewIfNeeded();
+  await expect(holder).toHaveClass(/drawn/, { timeout: 15000 });
+  // something was drawn (not a blank canvas)
+  const ink = await holder
+    .locator("canvas")
+    .first()
+    .evaluate((c: HTMLCanvasElement) => {
+      const { data } = c
+        .getContext("2d")!
+        .getImageData(0, 0, c.width, c.height);
+      let dark = 0;
+      for (let i = 0; i < data.length; i += 40) if (data[i]! < 200) dark++;
+      return dark;
+    });
+  expect(ink).toBeGreaterThan(100);
+  expect(problems).toEqual([]);
+});
+
 test("contact details: written out on the home page, one click from every page", async ({
   page,
   isMobile,

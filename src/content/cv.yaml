@@ -2,6 +2,9 @@
 # `file` is the PDF behind every "Download CV" button; `sections` are the
 # credits shown as text on the page. Change both when the CV changes.
 file: /assets/cv/VICTORIA ADLER CV 2025.pdf
+photo: # the headshot at the top of the page
+  file: /assets/img/headshot 2024/q3/victoria-7646-3.webp
+  alt: Victoria Adler headshot by Michael Shelford, 2024
 sections:
   - heading: Theatre
     credits:

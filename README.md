@@ -55,13 +55,13 @@ files in `src/content/` – you never need to touch the HTML to change the
 about text, add a show, photos, a review or a video, or put up a new CV. Victoria can edit them in the browser with the
 [editing screen](#the-editing-screen-admin); they can also be edited directly:
 
-| File                         | What's in it                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `src/content/gallery.yaml`   | shows (photos, company, role), "Misc" and dance photos, voice reels, songs, videos, certificates           |
-| `src/content/headshots.yaml` | headshot shoots                                                                                            |
-| `src/content/reviews.yaml`   | press reviews (and which ones the home page shows), archery coaching reviews                               |
-| `src/content/home.yaml`      | home page: the line under her name, the photo next to the text, the about text, contact phone/email, agent |
-| `src/content/cv.yaml`        | the CV page: the PDF (in `public/assets/cv/`), when it was last updated, and the credits as text           |
+| File                         | What's in it                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `src/content/gallery.yaml`   | shows (photos, company, role), "Misc" and dance photos, voice reels, songs, videos, certificates            |
+| `src/content/headshots.yaml` | headshot shoots                                                                                             |
+| `src/content/reviews.yaml`   | press reviews (and which ones the home page shows), archery coaching reviews                                |
+| `src/content/home.yaml`      | home page: the line under her name, the photo next to the text, the about text, contact phone/email, agent  |
+| `src/content/cv.yaml`        | the CV page: the PDF (in `public/assets/cv/`), when it was last updated, a headshot and the credits as text |
 
 ### The editing screen (`/admin`)
 
@@ -299,6 +299,9 @@ point `src/content/cv.yaml` at it:
 ```yaml
 file: /assets/cv/victoria-adler-cv-2026.pdf
 updated: 2026-10-24 # optional, YYYY-MM-DD – only shown in the editor
+photo: # the headshot at the top, in src/assets/img/
+  file: /assets/img/headshot 2024/q3/victoria-7646-3.webp
+  alt: Victoria Adler headshot by Michael Shelford, 2024
 sections: # the credits shown as text on the page: keep in step with the PDF
   - heading: Theatre
     credits:
@@ -449,7 +452,7 @@ songs:
 | `/headshot`        | `src/pages/headshot.astro` | Headshots                                     |
 | `/gallery`         | `src/pages/gallery.astro`  | Production photos, audio clips and voicereels |
 | `/showreel`        | `src/pages/showreel.astro` | Showreel video                                |
-| `/resume`          | `src/pages/resume.astro`   | CV: credits as text, PDF to download          |
+| `/resume`          | `src/pages/resume.astro`   | CV: headshot, credits as text, and the PDF    |
 | `/reviews`         | `src/pages/reviews.astro`  | Reviews                                       |
 
 Per-page settings are props on `BaseLayout`: `title`, `description` and

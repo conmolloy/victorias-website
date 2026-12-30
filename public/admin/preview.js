@@ -47,7 +47,7 @@ CMS.registerPreviewStyle(
   .reviews-page { padding-top: 1rem; }
   /* the page's room for the fixed navbar: the preview has no navbar */
   body { padding-top: 0 !important; }
-  /* the PDF under the CV page's credits: only in the preview */
+  /* the PDF under the CV page's credits */
   #pdf-canvas { width: 100%; height: auto; }
 `,
   { raw: true },
@@ -668,8 +668,8 @@ const ReviewsPreview = ({ entry }) => {
 
 /* ---------- CV page (src/pages/resume.astro) ---------- */
 
-// The page shows the credits as text; the PDF is drawn under them here (only
-// in the preview) to check the right file is up. PDF.js loads on first use.
+// The PDF is drawn under the credits, as on the page (here its first page
+// only). PDF.js loads on first use.
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/";
 let pdfjs;
 const loadPdfjs = () =>
@@ -719,10 +719,22 @@ const CvPreview = ({ entry, getAsset }) => {
     <div className="container">
       <div className="cv">
         <div className="cv-header">
-          <h1>CV</h1>
-          <span className="dark-btn" data-key-path="file"
-            >Download CV (PDF)</span
-          >
+          ${
+            d.photo && d.photo.file
+              ? html`<img
+                  className="cv-photo"
+                  src=${src(getAsset, d.photo.file)}
+                  alt=${d.photo.alt || ""}
+                  data-key-path="photo"
+                />`
+              : html`<${Missing} what="(no headshot yet)" />`
+          }
+          <div>
+            <h1>CV</h1>
+            <span className="dark-btn" data-key-path="file"
+              >Download CV (PDF)</span
+            >
+          </div>
         </div>
         ${(d.sections || []).map(
           (section, i) => html`
@@ -762,8 +774,7 @@ const CvPreview = ({ entry, getAsset }) => {
         )}
       </div>
       <p className="cms-note" data-key-path="file">
-        The “At a glance” card comes next on the real page. The PDF behind the
-        Download button:${" "}
+        The “At a glance” card comes next on the real page, then the PDF:${" "}
         ${
           !file ? "no CV chosen yet" : name ? name : "new CV (not saved yet)"
         }${d.updated ? ` · last updated ${d.updated}` : ""}
